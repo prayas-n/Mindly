@@ -1,0 +1,302 @@
+<!DOCTYPE html><html class="light" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Mindly - Pattern Recall</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;700&amp;family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-bright": "#f9f9f9",
+                        "on-tertiary-container": "#574300",
+                        "secondary": "#006590",
+                        "on-surface-variant": "#3f4a36",
+                        "inverse-primary": "#6be026",
+                        "error-container": "#ffdad6",
+                        "inverse-surface": "#2f3131",
+                        "on-secondary-fixed-variant": "#004c6e",
+                        "on-secondary-container": "#004666",
+                        "primary-container": "#58cc02",
+                        "on-secondary-fixed": "#001e2e",
+                        "on-background": "#1a1c1c",
+                        "surface-container-lowest": "#ffffff",
+                        "primary-fixed-dim": "#6be026",
+                        "on-primary-fixed": "#082100",
+                        "on-primary": "#ffffff",
+                        "on-tertiary-fixed-variant": "#594400",
+                        "surface-container": "#eeeeee",
+                        "background": "#f9f9f9",
+                        "on-primary-container": "#1e5000",
+                        "on-error-container": "#93000a",
+                        "secondary-fixed": "#c8e6ff",
+                        "outline-variant": "#becbb1",
+                        "surface-container-high": "#e8e8e8",
+                        "tertiary": "#755b00",
+                        "tertiary-fixed-dim": "#f4bf00",
+                        "on-tertiary": "#ffffff",
+                        "on-primary-fixed-variant": "#1f5100",
+                        "on-secondary": "#ffffff",
+                        "primary-fixed": "#87fe45",
+                        "secondary-container": "#2fb8ff",
+                        "surface": "#f9f9f9",
+                        "surface-tint": "#2b6c00",
+                        "surface-dim": "#dadada",
+                        "on-surface": "#1a1c1c",
+                        "error": "#ba1a1a",
+                        "secondary-fixed-dim": "#88ceff",
+                        "inverse-on-surface": "#f1f1f1",
+                        "on-error": "#ffffff",
+                        "primary": "#2b6c00",
+                        "surface-variant": "#e2e2e2",
+                        "outline": "#6f7b64",
+                        "surface-container-highest": "#e2e2e2",
+                        "on-tertiary-fixed": "#241a00",
+                        "tertiary-fixed": "#ffdf92",
+                        "tertiary-container": "#ddad00",
+                        "surface-container-low": "#f3f3f3"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "1rem",
+                        "lg": "2rem",
+                        "xl": "3rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "xl": "64px",
+                        "lg": "40px",
+                        "base": "8px",
+                        "gutter": "20px",
+                        "md": "24px",
+                        "sm": "12px",
+                        "xs": "4px",
+                        "margin": "24px"
+                    },
+                    "fontFamily": {
+                        "label-bold": ["Atkinson Hyperlegible Next"],
+                        "headline-md": ["Bricolage Grotesque"],
+                        "display": ["Bricolage Grotesque"],
+                        "headline-lg": ["Bricolage Grotesque"],
+                        "body-md": ["Atkinson Hyperlegible Next"],
+                        "body-lg": ["Atkinson Hyperlegible Next"]
+                    },
+                    "fontSize": {
+                        "label-bold": ["16px", { "lineHeight": "1.2", "fontWeight": "700" }],
+                        "headline-md": ["26px", { "lineHeight": "1.3", "fontWeight": "700" }],
+                        "display": ["40px", { "lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "800" }],
+                        "headline-lg": ["32px", { "lineHeight": "1.2", "fontWeight": "700" }],
+                        "body-md": ["18px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                        "body-lg": ["20px", { "lineHeight": "1.6", "fontWeight": "400" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body {
+            background-color: #f9f9f9;
+        }
+        
+        .hex-grid {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .hex-row {
+            display: flex;
+            gap: 8px;
+            justify-content: center;
+        }
+        
+        /* Adjusted row margins for honeycomb interlocking */
+        .hex-row:nth-child(even) {
+            margin-top: -24px;
+            margin-bottom: -24px;
+        }
+
+        .hex-btn {
+            width: 100px;
+            height: 115px; /* approx w * 1.154 for pointy-topped hex */
+            clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+            position: relative;
+            cursor: pointer;
+            border: none;
+            padding: 0;
+            background: transparent;
+            transition: transform 0.15s ease;
+        }
+        
+        /* The inner shape creates the border/background */
+        .hex-inner {
+            position: absolute;
+            top: 2px; left: 2px; right: 2px; bottom: 8px; /* bottom margin creates the 3d edge space */
+            clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+            transition: all 0.15s ease;
+        }
+        
+        /* The base shape creates the 3d bottom edge */
+        .hex-base {
+            position: absolute;
+            top: 2px; left: 2px; right: 2px; bottom: 2px;
+            clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+        }
+
+        .tile-active .hex-base { background-color: #2b6c00; }
+        .tile-active .hex-inner { background-color: #58cc02; }
+        
+        .tile-inactive .hex-base { background-color: #dadada; }
+        .tile-inactive .hex-inner { background-color: #ffffff; }
+
+        .tile-pressed {
+            transform: translateY(4px);
+        }
+        .tile-pressed .hex-inner {
+            bottom: 4px;
+        }
+
+        .btn-primary {
+            background-color: #2fb8ff;
+            color: white;
+            border-bottom-width: 6px;
+            border-bottom-color: #006590;
+            border-radius: 2rem;
+            transition: all 0.1s;
+        }
+        
+        .btn-primary:active {
+            border-bottom-width: 0px;
+            transform: translateY(6px);
+            margin-bottom: -6px;
+        }
+
+        .progress-bar-fill {
+            transition: width 1s linear;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+<body class="font-body-md text-on-surface min-h-screen flex flex-col items-center">
+<!-- TopAppBar -->
+<header class="bg-surface dark:bg-surface w-full z-10 border-b-2 border-outline-variant">
+<div class="flex justify-between items-center w-full px-margin py-base max-w-[800px] mx-auto">
+<button aria-label="Go Back" class="flex items-center justify-center p-2 rounded-full hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined text-primary dark:text-inverse-primary" style="font-size: 28px;">arrow_back</span>
+</button>
+<h1 class="font-headline-md text-headline-md font-bold text-primary dark:text-inverse-primary">Mindly</h1>
+<div class="flex items-center gap-xs bg-tertiary-fixed text-on-tertiary-fixed px-sm py-xs rounded-full border-2 border-tertiary-fixed-dim">
+<span class="material-symbols-outlined text-tertiary-container" style="font-variation-settings: &quot;FILL&quot; 1;">local_fire_department</span>
+<span class="font-label-bold text-label-bold">12</span>
+</div>
+</div>
+</header>
+<!-- Main Game Area -->
+<main class="flex-grow w-full max-w-[800px] px-margin py-lg flex flex-col items-center justify-start gap-lg relative overflow-hidden">
+<!-- Background Decor (Non-interactive) -->
+<div class="absolute inset-0 z-[-1] opacity-20 pointer-events-none flex flex-col justify-end overflow-hidden">
+<svg class="w-full h-32 fill-primary-fixed-dim/20" preserveAspectRatio="none" viewBox="0 0 100 100">
+<path d="M0,50 Q25,20 50,50 T100,50 L100,100 L0,100 Z"></path>
+</svg>
+</div>
+<!-- Instructions & Timer -->
+<div class="w-full flex flex-col items-center gap-md text-center">
+<h2 class="font-display text-display text-on-background">Your Turn!</h2>
+<!-- Progress Bar (Timer) -->
+<div class="w-full max-w-md h-4 bg-surface-container-highest rounded-full overflow-hidden border-2 border-surface-variant">
+<div class="h-full bg-primary progress-bar-fill w-[80%] rounded-full" id="timerBar"></div>
+</div>
+<p class="font-body-lg text-body-lg text-on-surface-variant">Repeat the pattern</p>
+</div>
+<!-- Hexagonal Grid -->
+<div class="hex-grid w-full mt-sm">
+<!-- Row 1 -->
+<div class="hex-row">
+<button aria-label="Tile 1" class="hex-btn tile-inactive">
+<div class="hex-base"></div>
+<div class="hex-inner"></div>
+</button>
+<button aria-label="Tile 2" class="hex-btn tile-inactive">
+<div class="hex-base"></div>
+<div class="hex-inner"></div>
+</button>
+</div>
+<!-- Row 2 -->
+<div class="hex-row">
+<button aria-label="Tile 3" class="hex-btn tile-inactive">
+<div class="hex-base"></div>
+<div class="hex-inner"></div>
+</button>
+<button aria-label="Tile 4" class="hex-btn tile-inactive">
+<div class="hex-base"></div>
+<div class="hex-inner"></div>
+</button>
+<button aria-label="Tile 5" class="hex-btn tile-inactive">
+<div class="hex-base"></div>
+<div class="hex-inner"></div>
+</button>
+</div>
+<!-- Row 3 -->
+<div class="hex-row">
+<button aria-label="Tile 6" class="hex-btn tile-inactive">
+<div class="hex-base"></div>
+<div class="hex-inner"></div>
+</button>
+<button aria-label="Tile 7" class="hex-btn tile-inactive">
+<div class="hex-base"></div>
+<div class="hex-inner"></div>
+</button>
+</div>
+</div>
+<!-- Ready / Action Button Area -->
+<div class="w-full max-w-[400px] mt-auto pb-lg">
+<button class="w-full py-md font-headline-md text-headline-md flex items-center justify-center gap-sm bg-primary text-on-primary rounded-lg border-b-4 border-primary-container transition-all active:border-b-0 active:translate-y-1">
+                Ready!
+             </button>
+</div>
+</main>
+<!-- BottomNavBar (Hidden per instructions for focused task, but included structurally if needed later, though suppressed visually) -->
+<!-- Suppressed for Focus Task Canvas -->
+<script>
+        // Simple visual interaction for tiles
+        const tiles = document.querySelectorAll('.hex-btn');
+        tiles.forEach(tile => {
+            tile.addEventListener('mousedown', () => tile.classList.add('tile-pressed'));
+            tile.addEventListener('mouseup', () => tile.classList.remove('tile-pressed'));
+            tile.addEventListener('mouseleave', () => tile.classList.remove('tile-pressed'));
+            
+            // Touch events for mobile
+            tile.addEventListener('touchstart', () => tile.classList.add('tile-pressed'));
+            tile.addEventListener('touchend', () => tile.classList.remove('tile-pressed'));
+        });
+
+        // Simulate timer tick
+        let width = 80;
+        const bar = document.getElementById('timerBar');
+        const interval = setInterval(() => {
+            width -= 20;
+            if (width < 0) {
+                clearInterval(interval);
+                // Simulate transition to play phase
+                document.querySelector('h2').textContent = "Your Turn!";
+                document.querySelector('p').textContent = "Repeat the pattern";
+                document.querySelectorAll('.tile-active').forEach(t => {
+                    t.classList.remove('tile-active');
+                    t.classList.add('tile-inactive');
+                });
+            } else {
+                bar.style.width = width + '%';
+            }
+        }, 1000);
+    </script>
+
+
+</body></html>

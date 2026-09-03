@@ -1,0 +1,261 @@
+<!DOCTYPE html><html class="light" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Mindly - Home</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,700;1,400;1,700&amp;family=Bricolage+Grotesque:opsz,wght@12..96,200..800&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "on-secondary-fixed": "#001e2e",
+                      "on-primary-container": "#1e5000",
+                      "on-surface-variant": "#3f4a36",
+                      "surface-container": "#eeeeee",
+                      "on-secondary-fixed-variant": "#004c6e",
+                      "surface-container-highest": "#e2e2e2",
+                      "on-secondary-container": "#004666",
+                      "on-primary-fixed": "#082100",
+                      "on-surface": "#1a1c1c",
+                      "secondary": "#006590",
+                      "secondary-container": "#2fb8ff",
+                      "on-secondary": "#ffffff",
+                      "error-container": "#ffdad6",
+                      "tertiary": "#755b00",
+                      "surface-container-low": "#f3f3f3",
+                      "primary-fixed": "#87fe45",
+                      "outline-variant": "#becbb1",
+                      "surface": "#f9f9f9",
+                      "on-primary": "#ffffff",
+                      "on-error": "#ffffff",
+                      "inverse-surface": "#2f3131",
+                      "primary-container": "#58cc02",
+                      "on-tertiary-fixed": "#241a00",
+                      "tertiary-fixed": "#ffdf92",
+                      "on-primary-fixed-variant": "#1f5100",
+                      "primary": "#2b6c00",
+                      "on-tertiary-fixed-variant": "#594400",
+                      "tertiary-container": "#ddad00",
+                      "on-background": "#1a1c1c",
+                      "tertiary-fixed-dim": "#f4bf00",
+                      "on-tertiary-container": "#574300",
+                      "outline": "#6f7b64",
+                      "inverse-primary": "#6be026",
+                      "background": "#f9f9f9",
+                      "on-tertiary": "#ffffff",
+                      "surface-dim": "#dadada",
+                      "surface-container-high": "#e8e8e8",
+                      "inverse-on-surface": "#f1f1f1",
+                      "secondary-fixed-dim": "#88ceff",
+                      "surface-variant": "#e2e2e2",
+                      "surface-container-lowest": "#ffffff",
+                      "secondary-fixed": "#c8e6ff",
+                      "surface-bright": "#f9f9f9",
+                      "error": "#ba1a1a",
+                      "on-error-container": "#93000a",
+                      "primary-fixed-dim": "#6be026",
+                      "surface-tint": "#2b6c00"
+              },
+              "borderRadius": {
+                      "DEFAULT": "1rem",
+                      "lg": "2rem",
+                      "xl": "3rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "base": "8px",
+                      "xs": "4px",
+                      "sm": "12px",
+                      "xl": "64px",
+                      "gutter": "20px",
+                      "lg": "40px",
+                      "md": "24px",
+                      "margin": "24px"
+              },
+              "fontFamily": {
+                      "body-md": [
+                              "Atkinson Hyperlegible Next"
+                      ],
+                      "headline-md": [
+                              "Bricolage Grotesque"
+                      ],
+                      "headline-lg": [
+                              "Bricolage Grotesque"
+                      ],
+                      "body-lg": [
+                              "Atkinson Hyperlegible Next"
+                      ],
+                      "display": [
+                              "Bricolage Grotesque"
+                      ],
+                      "label-bold": [
+                              "Atkinson Hyperlegible Next"
+                      ]
+              }
+      },
+          },
+        }
+      </script>
+<style>
+        .garden-texture {
+            background-color: #F7F7F7;
+        }
+        
+        .pulse-node {
+            animation: pulse-ring 2s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
+        }
+
+        @keyframes pulse-ring {
+            0% {
+                transform: scale(0.95);
+                box-shadow: 0 0 0 0 rgba(43, 108, 0, 0.7);
+            }
+            70% {
+                transform: scale(1);
+                box-shadow: 0 0 0 10px rgba(43, 108, 0, 0);
+            }
+            100% {
+                transform: scale(0.95);
+                box-shadow: 0 0 0 0 rgba(43, 108, 0, 0);
+            }
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface font-body-md garden-texture min-h-screen flex flex-col pt-20 pb-28">
+<!-- TopAppBar -->
+<header class="fixed top-0 left-0 w-full z-50 bg-surface dark:bg-surface border-b-2 border-outline-variant">
+<div class="flex justify-between items-center w-full px-margin py-base max-w-[800px] mx-auto">
+<div class="flex items-center gap-sm">
+<span aria-hidden="true" class="material-symbols-outlined text-primary dark:text-inverse-primary text-3xl" style="font-variation-settings: 'FILL' 1;">park</span>
+<span class="font-headline-md text-headline-md font-bold text-primary dark:text-inverse-primary">Mindly</span>
+</div>
+<div class="flex items-center gap-xs text-tertiary-container font-headline-md text-headline-md">
+<span aria-hidden="true" class="material-symbols-outlined text-3xl" style="font-variation-settings: 'FILL' 1;">local_fire_department</span>
+<span class="">12</span>
+</div>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-grow w-full max-w-[800px] mx-auto px-margin flex flex-col relative z-10">
+<!-- Header Section -->
+<div class="mt-lg mb-xl text-center">
+<h1 class="font-headline-lg text-headline-lg text-on-surface mb-sm">Your Cognitive Journey</h1>
+<p class="font-body-md text-body-md text-on-surface-variant">Continue your path to a sharper mind.</p>
+</div>
+<!-- Winding Path Container -->
+<div class="relative flex flex-col items-center justify-start w-full py-8 mb-xl min-h-[600px]">
+<!-- The River Path -->
+<svg class="absolute top-0 bottom-0 left-0 w-full h-full z-0" preserveAspectRatio="none" viewBox="0 0 100 100">
+<path d="M 65,10 C -10,30 110,60 35,90" fill="none" stroke="#e2e2e2" stroke-linecap="round" stroke-width="16" vector-effect="non-scaling-stroke"></path>
+</svg>
+<!-- Nodes Container (Progression Bottom to Top visually means DOM order top is locked, bottom is first level) -->
+<div class="relative z-10 w-full flex flex-col items-center gap-16 py-8">
+<!-- Locked Node (Top-most level) -->
+<div class="relative flex flex-col items-center justify-center w-full transform translate-x-12">
+<div class="bg-surface border-2 border-outline-variant rounded-full px-4 py-1 mb-2 font-label-bold text-sm text-on-surface-variant shadow-sm z-20 opacity-70">
+                        Locked
+                    </div>
+<button aria-label="Locked: Remember the Objects" class="w-20 h-20 rounded-full bg-surface-variant border-2 border-transparent border-b-[8px] border-b-outline flex items-center justify-center shadow-sm opacity-60 cursor-not-allowed relative group">
+<span aria-hidden="true" class="material-symbols-outlined text-outline text-4xl">lock</span>
+<!-- Tooltip -->
+<div class="absolute -top-12 left-1/2 -translate-x-1/2 bg-inverse-surface text-inverse-on-surface px-3 py-1 rounded-md text-sm whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none z-30">
+                            Remember the Objects
+                        </div>
+</button>
+</div>
+<!-- Current Active Node -->
+<div class="relative flex flex-col items-center justify-center w-full transform -translate-x-8 mt-4">
+<div class="bg-surface border-2 border-outline-variant rounded-full px-4 py-1 mb-2 font-label-bold text-label-bold text-primary shadow-sm z-20">
+                        Memory Match
+                    </div>
+<button aria-label="Start Memory Match" class="w-24 h-24 rounded-full bg-secondary-container border-2 border-transparent border-b-[8px] border-b-secondary flex items-center justify-center cursor-pointer relative group pulse-node active:border-b-[2px] active:translate-y-[6px] transition-all">
+<span aria-hidden="true" class="material-symbols-outlined text-on-secondary-container text-5xl" style="font-variation-settings: 'FILL' 1;">psychology</span>
+</button>
+</div>
+<!-- Completed Node 2 -->
+<div class="relative flex items-center justify-center w-full transform translate-x-12 mt-8">
+<button aria-label="Completed: Word Puzzle" class="w-20 h-20 rounded-full bg-primary-container border-2 border-transparent border-b-[8px] border-b-primary flex items-center justify-center shadow-sm active:border-b-[2px] active:translate-y-[6px] transition-all cursor-pointer relative group">
+<span aria-hidden="true" class="material-symbols-outlined text-on-primary-container text-4xl" style="font-variation-settings: 'FILL' 1;">check</span>
+<!-- Tooltip -->
+<div class="absolute -top-12 left-1/2 -translate-x-1/2 bg-inverse-surface text-inverse-on-surface px-3 py-1 rounded-md text-sm whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none">
+                            Word Puzzle
+                        </div>
+</button>
+</div>
+<!-- Completed Node 1 (First level at bottom) -->
+<div class="relative flex items-center justify-center w-full transform -translate-x-16 mt-4">
+<button aria-label="Completed: Daily Reading" class="w-20 h-20 rounded-full bg-primary-container border-2 border-transparent border-b-[8px] border-b-primary flex items-center justify-center shadow-sm active:border-b-[2px] active:translate-y-[6px] transition-all cursor-pointer relative group">
+<span aria-hidden="true" class="material-symbols-outlined text-on-primary-container text-4xl" style="font-variation-settings: 'FILL' 1;">check</span>
+<!-- Tooltip -->
+<div class="absolute -top-12 left-1/2 -translate-x-1/2 bg-inverse-surface text-inverse-on-surface px-3 py-1 rounded-md text-sm whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none">
+                            Daily Reading
+                        </div>
+</button>
+</div>
+</div>
+</div>
+<!-- Today's Activities Preview Card -->
+<div class="bg-surface-container-lowest border-2 border-outline-variant rounded-[1rem] p-md mt-auto shadow-sm">
+<div class="flex items-center justify-between mb-sm">
+<h3 class="font-headline-md text-headline-md text-on-surface">Today's Activities</h3>
+<button class="font-label-bold text-label-bold text-primary hover:underline">View All</button>
+</div>
+<div class="flex flex-col gap-sm">
+<!-- Activity Item -->
+<div class="flex items-center gap-md p-3 rounded-lg hover:bg-surface-container-high transition-colors cursor-pointer border border-transparent hover:border-outline-variant">
+<div class="w-12 h-12 rounded-full bg-secondary-container flex items-center justify-center text-on-secondary-container">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">menu_book</span>
+</div>
+<div class="flex-grow">
+<h4 class="font-label-bold text-label-bold text-on-surface">Read Aloud</h4>
+<p class="font-body-md text-sm text-on-surface-variant">5 mins</p>
+</div>
+<span class="material-symbols-outlined text-outline">chevron_right</span>
+</div>
+</div>
+</div>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-gutter py-sm bg-surface-container-lowest dark:bg-surface-container-lowest border-t-2 border-outline-variant md:hidden">
+<!-- Home (Active) -->
+<button aria-label="Home" class="flex flex-col items-center justify-center text-on-surface-variant p-2 hover:bg-surface-container-high rounded-lg transition-colors"><span aria-hidden="true" class="material-symbols-outlined text-2xl mb-1">home</span><span class="font-label-bold text-label-bold">Home</span></button>
+<!-- Games -->
+<button aria-current="page" aria-label="Games" class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-lg px-sm py-xs border-b-4 border-on-primary-fixed-variant"><span aria-hidden="true" class="material-symbols-outlined text-2xl mb-1" style="font-variation-settings: 'FILL' 1;">extension</span><span class="font-label-bold text-label-bold">Games</span></button>
+<!-- Activities -->
+<button aria-label="Activities" class="flex flex-col items-center justify-center text-on-surface-variant p-2 hover:bg-surface-container-high rounded-lg transition-colors">
+<span aria-hidden="true" class="material-symbols-outlined text-2xl mb-1">potted_plant</span>
+<span class="font-label-bold text-label-bold">Activities</span>
+</button>
+<!-- Profile -->
+<button aria-label="Profile" class="flex flex-col items-center justify-center text-on-surface-variant p-2 hover:bg-surface-container-high rounded-lg transition-colors">
+<span aria-hidden="true" class="material-symbols-outlined text-2xl mb-1">account_circle</span>
+<span class="font-label-bold text-label-bold">Profile</span>
+</button>
+</nav>
+<!-- Desktop Nav Cluster (Hidden on mobile) -->
+<div class="hidden md:flex fixed top-0 right-0 h-full w-64 bg-surface-container-lowest border-l-2 border-outline-variant z-40 flex-col pt-24 px-md">
+<nav class="flex flex-col gap-sm">
+<!-- Home (Active) -->
+<button aria-label="Home" class="flex items-center gap-3 text-on-surface-variant rounded-lg px-4 py-3 hover:bg-surface-container-high transition-colors text-left"><span aria-hidden="true" class="material-symbols-outlined text-2xl">home</span><span class="font-label-bold text-label-bold text-lg">Home</span></button>
+<!-- Games -->
+<button aria-current="page" aria-label="Games" class="flex items-center gap-3 bg-primary-container text-on-primary-container rounded-lg px-4 py-3 border-b-4 border-on-primary-fixed-variant text-left"><span aria-hidden="true" class="material-symbols-outlined text-2xl" style="font-variation-settings: 'FILL' 1;">extension</span><span class="font-label-bold text-label-bold text-lg">Games</span></button>
+<!-- Activities -->
+<button aria-label="Activities" class="flex items-center gap-3 text-on-surface-variant rounded-lg px-4 py-3 hover:bg-surface-container-high transition-colors text-left">
+<span aria-hidden="true" class="material-symbols-outlined text-2xl">potted_plant</span>
+<span class="font-label-bold text-label-bold text-lg">Activities</span>
+</button>
+<!-- Profile -->
+<button aria-label="Profile" class="flex items-center gap-3 text-on-surface-variant rounded-lg px-4 py-3 hover:bg-surface-container-high transition-colors text-left">
+<span aria-hidden="true" class="material-symbols-outlined text-2xl">account_circle</span>
+<span class="font-label-bold text-label-bold text-lg">Profile</span>
+</button>
+</nav>
+</div>
+
+
+</body></html>

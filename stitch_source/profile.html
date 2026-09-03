@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+
+<html lang="en" style=""><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>My Profile</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "surface-variant": "#e2e2e2",
+                      "tertiary-fixed": "#ffdf92",
+                      "inverse-on-surface": "#f1f1f1",
+                      "tertiary": "#755b00",
+                      "on-secondary": "#ffffff",
+                      "secondary-fixed-dim": "#88ceff",
+                      "on-tertiary": "#ffffff",
+                      "background": "#f9f9f9",
+                      "error-container": "#ffdad6",
+                      "surface-dim": "#dadada",
+                      "on-tertiary-fixed": "#241a00",
+                      "secondary-fixed": "#c8e6ff",
+                      "on-tertiary-fixed-variant": "#594400",
+                      "on-error": "#ffffff",
+                      "surface-container-lowest": "#ffffff",
+                      "inverse-primary": "#6be026",
+                      "secondary-container": "#2fb8ff",
+                      "primary": "#2b6c00",
+                      "on-surface-variant": "#3f4a36",
+                      "surface-container-highest": "#e2e2e2",
+                      "secondary": "#006590",
+                      "surface-container-high": "#e8e8e8",
+                      "surface-container-low": "#f3f3f3",
+                      "on-error-container": "#93000a",
+                      "error": "#ba1a1a",
+                      "tertiary-container": "#ddad00",
+                      "primary-fixed-dim": "#6be026",
+                      "surface-bright": "#f9f9f9",
+                      "surface-tint": "#2b6c00",
+                      "outline-variant": "#becbb1",
+                      "on-surface": "#1a1c1c",
+                      "on-primary-fixed-variant": "#1f5100",
+                      "primary-fixed": "#87fe45",
+                      "on-primary": "#ffffff",
+                      "on-secondary-fixed": "#001e2e",
+                      "on-background": "#1a1c1c",
+                      "surface": "#f9f9f9",
+                      "on-secondary-container": "#004666",
+                      "surface-container": "#eeeeee",
+                      "inverse-surface": "#2f3131",
+                      "on-primary-container": "#1e5000",
+                      "primary-container": "#58cc02",
+                      "on-secondary-fixed-variant": "#004c6e",
+                      "on-tertiary-container": "#574300",
+                      "on-primary-fixed": "#082100",
+                      "outline": "#6f7b64",
+                      "tertiary-fixed-dim": "#f4bf00"
+              },
+              "borderRadius": {
+                      "DEFAULT": "1rem",
+                      "lg": "2rem",
+                      "xl": "3rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "margin": "24px",
+                      "lg": "40px",
+                      "xs": "4px",
+                      "base": "8px",
+                      "sm": "12px",
+                      "xl": "64px",
+                      "gutter": "20px",
+                      "md": "24px"
+              },
+              "fontFamily": {
+                      "body-lg": [
+                              "Atkinson Hyperlegible Next"
+                      ],
+                      "headline-lg": [
+                              "Bricolage Grotesque"
+                      ],
+                      "label-bold": [
+                              "Atkinson Hyperlegible Next"
+                      ],
+                      "display": [
+                              "Bricolage Grotesque"
+                      ],
+                      "body-md": [
+                              "Atkinson Hyperlegible Next"
+                      ],
+                      "headline-md": [
+                              "Bricolage Grotesque"
+                      ]
+              },
+              "fontSize": {
+                      "body-lg": [
+                              "20px",
+                              {
+                                      "lineHeight": "1.6",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "headline-lg": [
+                              "32px",
+                              {
+                                      "lineHeight": "1.2",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "label-bold": [
+                              "16px",
+                              {
+                                      "lineHeight": "1.2",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "display": [
+                              "40px",
+                              {
+                                      "lineHeight": "1.2",
+                                      "letterSpacing": "-0.02em",
+                                      "fontWeight": "800"
+                              }
+                      ],
+                      "body-md": [
+                              "18px",
+                              {
+                                      "lineHeight": "1.6",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "headline-md": [
+                              "26px",
+                              {
+                                      "lineHeight": "1.3",
+                                      "fontWeight": "700"
+                              }
+                      ]
+              }
+      },
+          },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings:
+            'FILL' 1,
+            'wght' 400,
+            'GRAD' 0,
+            'opsz' 24
+        }
+        body {
+            font-family: 'Atkinson Hyperlegible Next', sans-serif;
+            background-color: #F7F7F7;
+        }
+        .bricolage-font {
+            font-family: 'Bricolage Grotesque', sans-serif;
+        }
+        
+        .tactile-card {
+            border: 2px solid #E5E5E5;
+            background-color: #FFFFFF;
+        }
+        
+        .tactile-btn {
+            border: 2px solid #E5E5E5;
+            transition: all 0.1s ease-in-out;
+        }
+        .tactile-btn:active {
+            transform: translateY(4px);
+            border-bottom-width: 0px !important;
+            margin-bottom: 4px;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background min-h-screen pb-32">
+<!-- TopAppBar -->
+<header class="bg-background dark:bg-background w-full top-0 sticky z-40 border-b-2 border-outline-variant">
+<div class="flex justify-between items-center px-margin py-base w-full max-w-[800px] mx-auto">
+<button aria-label="Back" class="text-primary dark:text-primary-fixed hover:bg-surface-container-low active:translate-y-1 transition-transform p-2 rounded-full">
+<span class="material-symbols-outlined text-3xl">arrow_back</span>
+</button>
+<h1 class="font-headline-md text-headline-md font-bold bricolage-font text-primary text-center flex-1">My Profile</h1>
+<button aria-label="Settings" class="text-primary dark:text-primary-fixed hover:bg-surface-container-low active:translate-y-1 transition-transform p-2 rounded-full">
+<span class="material-symbols-outlined text-3xl">settings</span>
+</button>
+</div>
+</header>
+<main class="max-w-[800px] mx-auto px-margin py-lg space-y-lg">
+<!-- Profile Header -->
+<section class="flex flex-col items-center justify-center space-y-md">
+<div class="w-40 h-40 rounded-full overflow-hidden border-4 border-primary-container bg-surface-container-high shadow-sm">
+<img alt="Robert Wilson" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB5Ps6cQdk1W0wSphSOuLF54jpE9dRwOkgGMiQH6JIuZtHh0xzED_0kQy6wguB14sPM_ypucVWmWWqdjj3WV7gkMzsm_r_alft46CAUxSyDT4uwSej2LISR8_GuvBWp1vpis7Be3yZi3sUi3knKoSetGJwLKa11rJXG4Mmwr25C14moXsaSno_tgmGh0_ZP_SdzNNiHxvnixo_nncbrBt4wEjndx9MxZxiPVLwLQxDJVwYBgmkkHWj1wvAy0zJ6q6ZuHXj_UkhvVy49bQ"/>
+</div>
+<h2 class="font-display text-display text-on-surface font-extrabold bricolage-font">Nirmala </h2>
+</section>
+<!-- Information Cards -->
+<section class="space-y-md">
+<!-- Health Status -->
+<div class="tactile-card rounded-xl p-margin flex items-center space-x-md">
+<div class="bg-secondary-container text-on-secondary-container p-3 rounded-full flex-shrink-0">
+<span class="material-symbols-outlined text-3xl">monitor_heart</span>
+</div>
+<div>
+<h3 class="font-headline-md text-headline-md text-on-surface bricolage-font mb-xs">Health Status</h3>
+<p class="font-body-lg text-body-lg text-on-surface-variant font-bold">Condition: Early-stage Dementia</p>
+</div>
+</div>
+<!-- Family Contact -->
+<div class="tactile-card rounded-xl p-margin flex flex-col md:flex-row md:items-center justify-between space-y-md md:space-y-0">
+<div class="flex items-center space-x-md">
+<div class="bg-tertiary-container text-on-tertiary-container p-3 rounded-full flex-shrink-0">
+<span class="material-symbols-outlined text-3xl">contact_phone</span>
+</div>
+<div>
+<h3 class="font-headline-md text-headline-md text-on-surface bricolage-font mb-xs">Family Contact</h3>
+<p class="font-body-lg text-body-lg text-on-surface-variant font-bold">6964018991</p>
+</div>
+</div>
+<button class="tactile-btn bg-primary-container text-on-primary-container font-label-bold text-label-bold px-lg py-sm rounded-lg flex items-center justify-center space-x-base border-b-[6px] border-[#46A302]">
+<span class="material-symbols-outlined">call</span>
+<span class="">Call</span>
+</button>
+</div>
+<!-- Home Address -->
+<div class="tactile-card rounded-xl p-margin flex items-center space-x-md">
+<div class="bg-surface-container-high text-on-surface p-3 rounded-full flex-shrink-0">
+<span class="material-symbols-outlined text-3xl">home</span>
+</div>
+<div>
+<h3 class="font-headline-md text-headline-md text-on-surface bricolage-font mb-xs">Home Address</h3>
+<p class="font-body-lg text-body-lg text-on-surface-variant font-bold">123 Maple Avenue, Springfield</p>
+</div>
+</div>
+</section>
+<!-- Emergency Section -->
+<section class="mt-xl pt-lg border-t-2 border-outline-variant space-y-md">
+<h2 class="font-headline-lg text-headline-lg text-error bricolage-font font-bold flex items-center space-x-base">
+<span class="material-symbols-outlined text-4xl" data-weight="fill">warning</span>
+<span class="">Emergency Help</span>
+</h2>
+<div class="grid grid-cols-2 gap-gutter">
+<!-- Police Button -->
+<button class="tactile-btn bg-secondary text-on-secondary rounded-xl p-margin flex flex-col items-center justify-center space-y-sm min-h-[120px] border-b-[6px] border-[#004c6e]">
+<span class="material-symbols-outlined text-5xl" data-weight="fill">local_police</span>
+<span class="font-headline-md text-headline-md bricolage-font">Police</span>
+</button>
+<!-- Hospital Button -->
+<button class="tactile-btn bg-error text-on-error rounded-xl p-margin flex flex-col items-center justify-center space-y-sm min-h-[120px] border-b-[6px] border-[#93000a]">
+<span class="material-symbols-outlined text-5xl" data-weight="fill">local_hospital</span>
+<span class="font-headline-md text-headline-md bricolage-font">Hospital</span>
+</button>
+</div>
+</section>
+</main>
+<!-- BottomNavBar -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full flex justify-around items-center px-base pb-safe bg-white border-t border-outline-variant z-50 shadow-[0_-4px_10px_rgba(0,0,0,0.05)] pt-xs pb-xs min-h-[100px]"><!-- Home/Garden -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-2 hover:bg-surface-container-high rounded-lg active:translate-y-1 transition-all duration-100 w-1/4" href="#">
+<span class="material-symbols-outlined text-3xl mb-1">home</span>
+<span class="font-label-bold text-label-bold text-sm">Home</span>
+</a>
+<!-- Games/Exercises -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-2 hover:bg-surface-container-high rounded-lg active:translate-y-1 transition-all duration-100 w-1/4" href="#">
+<span class="material-symbols-outlined text-3xl mb-1">extension</span>
+<span class="font-label-bold text-label-bold text-sm">Games</span>
+</a>
+<!-- Activities -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-2 hover:bg-surface-container-high rounded-lg active:translate-y-1 transition-all duration-100 w-1/4" href="#">
+<span class="material-symbols-outlined text-3xl mb-1">potted_plant</span>
+<span class="font-label-bold text-label-bold text-sm">Activities</span>
+</a>
+<!-- Profile - Active -->
+<a class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-full w-[80px] h-[80px] shadow-sm border-b-[4px] border-[#46A302]" href="#">
+<span class="material-symbols-outlined text-3xl mb-1" data-weight="fill">account_circle</span>
+<span class="font-label-bold text-label-bold text-sm">Profile</span>
+</a></nav>
+</body></html>

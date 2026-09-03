@@ -1,0 +1,327 @@
+<!DOCTYPE html><html class="light" lang="en" style=""><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Live Location Tracker - Mindly</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;700&amp;family=Bricolage+Grotesque:wght@700;800&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+  tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        "colors": {
+                "outline-variant": "#becbb1",
+                "tertiary-container": "#ddad00",
+                "surface-tint": "#2b6c00",
+                "on-error": "#ffffff",
+                "on-tertiary-fixed-variant": "#594400",
+                "secondary": "#006590",
+                "on-secondary": "#ffffff",
+                "tertiary-fixed-dim": "#f4bf00",
+                "surface-variant": "#e2e2e2",
+                "primary-fixed": "#87fe45",
+                "on-surface": "#1a1c1c",
+                "surface-container-lowest": "#ffffff",
+                "background": "#f9f9f9",
+                "surface-container-low": "#f3f3f3",
+                "tertiary": "#755b00",
+                "primary": "#2b6c00",
+                "surface-container-high": "#e8e8e8",
+                "surface-container": "#eeeeee",
+                "primary-container": "#58cc02",
+                "secondary-container": "#2fb8ff",
+                "inverse-on-surface": "#f1f1f1",
+                "on-secondary-container": "#004666",
+                "surface-dim": "#dadada",
+                "inverse-surface": "#2f3131",
+                "on-tertiary": "#ffffff",
+                "secondary-fixed": "#c8e6ff",
+                "surface-bright": "#f9f9f9",
+                "on-error-container": "#93000a",
+                "on-primary-fixed": "#082100",
+                "surface-container-highest": "#e2e2e2",
+                "on-tertiary-fixed": "#241a00",
+                "on-primary-fixed-variant": "#1f5100",
+                "tertiary-fixed": "#ffdf92",
+                "outline": "#6f7b64",
+                "primary-fixed-dim": "#6be026",
+                "on-secondary-fixed-variant": "#004c6e",
+                "on-tertiary-container": "#574300",
+                "error-container": "#ffdad6",
+                "surface": "#f9f9f9",
+                "on-primary": "#ffffff",
+                "on-primary-container": "#1e5000",
+                "secondary-fixed-dim": "#88ceff",
+                "on-surface-variant": "#3f4a36",
+                "on-secondary-fixed": "#001e2e",
+                "error": "#ba1a1a",
+                "inverse-primary": "#6be026",
+                "on-background": "#1a1c1c"
+        },
+        "borderRadius": {
+                "DEFAULT": "1rem",
+                "lg": "2rem",
+                "xl": "3rem",
+                "full": "9999px"
+        },
+        "spacing": {
+                "margin": "24px",
+                "base": "8px",
+                "xl": "64px",
+                "xs": "4px",
+                "sm": "12px",
+                "lg": "40px",
+                "md": "24px",
+                "gutter": "20px"
+        },
+        "fontFamily": {
+                "headline-md": ["Bricolage Grotesque"],
+                "body-lg": ["Atkinson Hyperlegible Next"],
+                "body-md": ["Atkinson Hyperlegible Next"],
+                "display": ["Bricolage Grotesque"],
+                "headline-lg": ["Bricolage Grotesque"],
+                "label-bold": ["Atkinson Hyperlegible Next"]
+        },
+        "fontSize": {
+                "headline-md": ["26px", {"lineHeight": "1.3", "fontWeight": "700"}],
+                "body-lg": ["20px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                "body-md": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                "display": ["40px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "800"}],
+                "headline-lg": ["32px", {"lineHeight": "1.2", "fontWeight": "700"}],
+                "label-bold": ["16px", {"lineHeight": "1.2", "fontWeight": "700"}]
+        }
+      }
+    }
+  }
+</script>
+<style>
+        body { background-color: #F7F7F7; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 1; }
+        
+        .btn-primary {
+            border-bottom: 4px solid #1f5100;
+            transition: all 0.1s ease;
+        }
+        .btn-primary:active {
+            transform: translateY(4px);
+            border-bottom-width: 0px;
+            margin-bottom: 4px;
+        }
+
+        .btn-secondary {
+            border-bottom: 4px solid #004666;
+            transition: all 0.1s ease;
+        }
+        .btn-secondary:active {
+            transform: translateY(4px);
+            border-bottom-width: 0px;
+            margin-bottom: 4px;
+        }
+        
+        .card-elevated {
+            border: 2px solid #E5E5E5;
+            background-color: #FFFFFF;
+        }
+
+        @keyframes pulse-ring {
+            0% { transform: scale(0.95); opacity: 0.8; }
+            50% { transform: scale(1.35); opacity: 0.25; }
+            100% { transform: scale(0.95); opacity: 0.8; }
+        }
+        .animate-pulse-ring {
+            animation: pulse-ring 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+</style>
+</head>
+<body class="font-body-md text-on-surface">
+<!-- Header Section: Back button, Live Tracker title, and status chip -->
+<header class="bg-surface border-b-2 border-outline-variant full-width top-0 z-40 sticky">
+<div class="flex justify-between items-center w-full px-margin py-base max-w-[800px] mx-auto">
+<div class="flex items-center gap-sm">
+<button aria-label="Go back" class="w-10 h-10 rounded-full border-2 border-outline-variant bg-surface-container-lowest flex items-center justify-center text-on-surface hover:bg-surface-container transition-colors">
+<span class="material-symbols-outlined text-2xl">arrow_back</span>
+</button>
+<div>
+<h1 class="font-headline-md text-headline-md font-bold text-on-surface leading-tight">Live Tracker</h1>
+<p class="text-xs font-label-bold text-on-surface-variant">Nirmala</p>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<div class="flex items-center justify-center bg-primary-container/20 text-on-primary-container rounded-full px-3 py-1 font-label-bold text-sm border-2 border-primary-container gap-1.5 shadow-[0_2px_0_#2b6c00]">
+<span class="w-2.5 h-2.5 rounded-full bg-primary animate-ping"></span>
+<span class="font-bold tracking-tight">Live • Safe</span>
+</div>
+</div>
+</div>
+</header>
+<main class="max-w-[800px] mx-auto px-margin py-md flex flex-col gap-lg">
+<!-- Map View: Stylized block grid map with safe zone & path -->
+<section class="card-elevated rounded-xl p-3 flex flex-col gap-3 overflow-hidden shadow-sm">
+<div class="relative w-full h-72 sm:h-80 rounded-lg overflow-hidden bg-[#eaf2e8] border border-outline-variant">
+<!-- Stylized Block Map Vector Layers -->
+<svg class="absolute inset-0 w-full h-full" preserveAspectRatio="none" viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg">
+<!-- City Block Grid -->
+<rect fill="#f4f7f2" height="70" rx="8" stroke="#d5e2ce" stroke-width="1.5" width="110" x="10" y="10"></rect>
+<rect fill="#f4f7f2" height="70" rx="8" stroke="#d5e2ce" stroke-width="1.5" width="120" x="135" y="10"></rect>
+<rect fill="#d9eed1" height="70" rx="8" stroke="#b9dbad" stroke-width="1.5" width="120" x="270" y="10"></rect>
+<rect fill="#f4f7f2" height="90" rx="8" stroke="#d5e2ce" stroke-width="1.5" width="110" x="10" y="95"></rect>
+<!-- Park block -->
+<rect fill="#cdeaca" height="90" rx="8" stroke="#a4d49a" stroke-width="2" width="120" x="135" y="95"></rect>
+<rect fill="#f4f7f2" height="90" rx="8" stroke="#d5e2ce" stroke-width="1.5" width="120" x="270" y="95"></rect>
+<rect fill="#f4f7f2" height="90" rx="8" stroke="#d5e2ce" stroke-width="1.5" width="170" x="10" y="200"></rect>
+<rect fill="#f4f7f2" height="90" rx="8" stroke="#d5e2ce" stroke-width="1.5" width="195" x="195" y="200"></rect>
+<!-- Street Road network -->
+<path d="M 0 88 L 400 88" stroke="#ffffff" stroke-width="12"></path>
+<path d="M 0 192 L 400 192" stroke="#ffffff" stroke-width="12"></path>
+<path d="M 128 0 L 128 300" stroke="#ffffff" stroke-width="12"></path>
+<path d="M 262 0 L 262 300" stroke="#ffffff" stroke-width="12"></path>
+<!-- Safe Zone Boundary: Friendly dashed green line -->
+<rect fill="rgba(88, 204, 2, 0.08)" height="225" rx="28" stroke="#58cc02" stroke-dasharray="8 6" stroke-width="3" width="330" x="35" y="40"></rect>
+<!-- Trajectory / Morning Walk Path (Dotted Path) -->
+<path d="M 70 240 Q 128 240 128 150 T 205 140" fill="none" stroke="#2b6c00" stroke-dasharray="1 8" stroke-linecap="round" stroke-width="4"></path>
+<!-- Waypoint: Left Home -->
+<circle cx="70" cy="240" fill="#ffffff" r="7" stroke="#2b6c00" stroke-width="3"></circle>
+<!-- Waypoint: Pharmacy -->
+<circle cx="128" cy="150" fill="#ffffff" r="7" stroke="#006590" stroke-width="3"></circle>
+</svg>
+<!-- Safe Zone Indicator Tag -->
+<div class="absolute top-3 left-3 bg-surface-container-lowest/95 backdrop-blur-sm border-2 border-primary-container px-3 py-1 rounded-full flex items-center gap-1.5 shadow-sm">
+<span class="material-symbols-outlined text-primary text-base">shield</span>
+<span class="text-xs font-label-bold text-on-surface">Safe Geofence Zone</span>
+</div>
+<!-- Map Control Buttons -->
+<div class="absolute top-3 right-3 flex flex-col gap-1.5">
+<button aria-label="Recenter map" class="w-8 h-8 rounded-lg bg-surface-container-lowest border border-outline-variant shadow flex items-center justify-center text-on-surface hover:bg-surface-container">
+<span class="material-symbols-outlined text-lg">my_location</span>
+</button>
+<button aria-label="Zoom in" class="w-8 h-8 rounded-lg bg-surface-container-lowest border border-outline-variant shadow flex items-center justify-center text-on-surface hover:bg-surface-container">
+<span class="material-symbols-outlined text-lg">add</span>
+</button>
+</div>
+<!-- Arthur's Live Location Pin with Glowing Ripple -->
+<div class="absolute" style="top: 140px; left: 205px; transform: translate(-50%, -50%);">
+<!-- Glowing ripple rings -->
+<div class="absolute -inset-4 rounded-full bg-primary-container/40 animate-pulse-ring pointer-events-none"></div>
+<div class="absolute -inset-2 rounded-full bg-primary-container/60 pointer-events-none"></div>
+<!-- Pin Container with Arthur's Photo -->
+<div class="relative w-12 h-12 rounded-full border-3 border-white shadow-lg overflow-hidden bg-primary-container ring-2 ring-primary flex items-center justify-center">
+
+</div>
+<!-- Live Indicator Badge -->
+<span class="absolute -bottom-1 left-1/2 -translate-x-1/2 bg-primary text-on-primary text-[10px] font-bold px-1.5 py-0.2 rounded-full border border-white uppercase tracking-wider">Now</span>
+</div>
+<!-- Live Location Floating Info Bar at bottom of map -->
+<div class="absolute bottom-3 inset-x-3 bg-surface-container-lowest/95 backdrop-blur-md border border-outline-variant rounded-lg p-2.5 flex items-center justify-between shadow">
+<div class="flex items-center gap-2">
+<div class="w-7 h-7 rounded-full bg-primary-container/30 text-primary flex items-center justify-center flex-shrink-0">
+<span class="material-symbols-outlined text-lg">navigation</span>
+</div>
+<div class="text-left">
+<p class="font-label-bold text-xs text-on-surface">Central Park North Bench</p>
+<p class="text-[11px] text-on-surface-variant">Accuracy: within 4 meters • Battery 84%</p>
+</div>
+</div>
+<span class="text-xs font-label-bold text-primary bg-primary-fixed/40 px-2 py-0.5 rounded">Inside Safe Zone</span>
+</div>
+</div>
+</section>
+<!-- Quick Action Grid -->
+<section class="grid grid-cols-1 sm:grid-cols-2 gap-sm">
+<!-- Big Primary Green Button: Call Arthur -->
+<button class="btn-primary w-full bg-primary hover:bg-[#235800] text-on-primary font-label-bold text-label-bold py-3.5 px-4 rounded-lg flex items-center justify-center gap-2 shadow-sm">
+<span class="material-symbols-outlined text-2xl">call</span>
+<span class="">Call Nirmala<br></span>
+</button>
+<!-- Secondary Button: Sound Ring / Alert -->
+<button class="btn-secondary w-full bg-secondary hover:bg-[#005175] text-on-secondary font-label-bold text-label-bold py-3.5 px-4 rounded-lg flex items-center justify-center gap-2 shadow-sm">
+<span class="material-symbols-outlined text-2xl">ring_volume</span>
+<span class="">Sound Ring / Alert</span>
+</button>
+<!-- Sub-action / Geofence Settings -->
+<div class="card-elevated rounded-lg p-3 sm:col-span-2 flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-surface-container-high flex items-center justify-center text-on-surface">
+<span class="material-symbols-outlined text-xl">share_location</span>
+</div>
+<div>
+<h4 class="font-label-bold text-sm text-on-surface">Safe Geofence Alerts</h4>
+<p class="text-xs text-on-surface-variant">Instant notification if Arthur exits 1.5 mi radius</p>
+</div>
+</div>
+<button class="font-label-bold text-sm text-primary hover:underline px-3 py-1.5 rounded-lg border border-outline-variant bg-surface-container-lowest">
+        View Geofence
+      </button>
+</div>
+</section>
+<!-- Today's Route Timeline -->
+<section class="flex flex-col gap-sm">
+<div class="flex items-center justify-between">
+<h3 class="font-headline-md text-headline-md text-on-surface">Today's Route Timeline</h3>
+<span class="text-xs font-label-bold text-on-surface-variant bg-surface-container px-2 py-1 rounded">Today, 18 Oct</span>
+</div>
+<div class="card-elevated rounded-xl p-md flex flex-col gap-0 overflow-hidden">
+<!-- Item 1 (Current): Central Park Bench -->
+<div class="relative flex items-start gap-md pb-6">
+<!-- Connecting Line -->
+<div class="absolute left-5 top-10 bottom-0 w-0.5 bg-primary"></div>
+<!-- Timeline Marker -->
+<div class="w-10 h-10 rounded-full bg-primary text-on-primary flex items-center justify-center flex-shrink-0 z-10 shadow-sm ring-4 ring-primary-fixed/40">
+<span class="material-symbols-outlined text-xl">park</span>
+</div>
+<!-- Content -->
+<div class="flex-grow pt-0.5">
+<div class="flex items-center justify-between gap-2">
+<span class="font-label-bold text-sm text-primary">10:15 AM (Current)</span>
+<span class="text-xs bg-primary-fixed text-on-primary-fixed font-bold px-2 py-0.5 rounded-full">Stationary 5 min</span>
+</div>
+<h4 class="font-label-bold text-base text-on-surface mt-0.5">Central Park Bench</h4>
+<p class="font-body-md text-sm text-on-surface-variant">Resting near the rose conservatory fountain. Safe zone intact.</p>
+</div>
+</div>
+<!-- Item 2: Green Valley Pharmacy -->
+<div class="relative flex items-start gap-md pb-6">
+<!-- Connecting Line -->
+<div class="absolute left-5 top-10 bottom-0 w-0.5 bg-outline-variant"></div>
+<!-- Timeline Marker -->
+<div class="w-10 h-10 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center flex-shrink-0 z-10">
+<span class="material-symbols-outlined text-xl">local_pharmacy</span>
+</div>
+<!-- Content -->
+<div class="flex-grow pt-0.5">
+<div class="flex items-center justify-between gap-2">
+<span class="font-label-bold text-sm text-on-surface-variant">09:50 AM</span>
+<span class="text-xs bg-surface-container text-on-surface-variant font-bold px-2 py-0.5 rounded-full">Completed task</span>
+</div>
+<h4 class="font-label-bold text-base text-on-surface mt-0.5">Green Valley Pharmacy</h4>
+<p class="font-body-md text-sm text-on-surface-variant">Stopped for 12 minutes. Medication reminder checked off.</p>
+</div>
+</div>
+<!-- Item 3: Left Home -->
+<div class="relative flex items-start gap-md">
+<!-- Timeline Marker -->
+<div class="w-10 h-10 rounded-full bg-surface-container-highest text-on-surface-variant flex items-center justify-center flex-shrink-0 z-10">
+<span class="material-symbols-outlined text-xl">home</span>
+</div>
+<!-- Content -->
+<div class="flex-grow pt-0.5">
+<div class="flex items-center justify-between gap-2">
+<span class="font-label-bold text-sm text-on-surface-variant">09:20 AM</span>
+<span class="text-xs bg-outline-variant/30 text-on-surface-variant font-bold px-2 py-0.5 rounded-full">Departure confirmed</span>
+</div>
+<h4 class="font-label-bold text-base text-on-surface mt-0.5">Left Home</h4>
+<p class="font-body-md text-sm text-on-surface-variant">Safe Zone departure confirmed with door sensor pairing.</p>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- BottomNavBar -->
+
+
+
+
+
+
+
+</body></html>

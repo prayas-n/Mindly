@@ -1,0 +1,262 @@
+<!DOCTYPE html><html class="light" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Language Selection - Mindly</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;700&amp;family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "on-secondary-fixed": "#001e2e",
+                      "on-primary-container": "#1e5000",
+                      "on-surface-variant": "#3f4a36",
+                      "surface-container": "#eeeeee",
+                      "on-secondary-fixed-variant": "#004c6e",
+                      "surface-container-highest": "#e2e2e2",
+                      "on-secondary-container": "#004666",
+                      "on-primary-fixed": "#082100",
+                      "on-surface": "#1a1c1c",
+                      "secondary": "#006590",
+                      "secondary-container": "#2fb8ff",
+                      "on-secondary": "#ffffff",
+                      "error-container": "#ffdad6",
+                      "tertiary": "#755b00",
+                      "surface-container-low": "#f3f3f3",
+                      "primary-fixed": "#87fe45",
+                      "outline-variant": "#becbb1",
+                      "surface": "#f9f9f9",
+                      "on-primary": "#ffffff",
+                      "on-error": "#ffffff",
+                      "inverse-surface": "#2f3131",
+                      "primary-container": "#58cc02",
+                      "on-tertiary-fixed": "#241a00",
+                      "tertiary-fixed": "#ffdf92",
+                      "on-primary-fixed-variant": "#1f5100",
+                      "primary": "#2b6c00",
+                      "on-tertiary-fixed-variant": "#594400",
+                      "tertiary-container": "#ddad00",
+                      "on-background": "#1a1c1c",
+                      "tertiary-fixed-dim": "#f4bf00",
+                      "on-tertiary-container": "#574300",
+                      "outline": "#6f7b64",
+                      "inverse-primary": "#6be026",
+                      "background": "#f9f9f9",
+                      "on-tertiary": "#ffffff",
+                      "surface-dim": "#dadada",
+                      "surface-container-high": "#e8e8e8",
+                      "inverse-on-surface": "#f1f1f1",
+                      "secondary-fixed-dim": "#88ceff",
+                      "surface-variant": "#e2e2e2",
+                      "surface-container-lowest": "#ffffff",
+                      "secondary-fixed": "#c8e6ff",
+                      "surface-bright": "#f9f9f9",
+                      "error": "#ba1a1a",
+                      "on-error-container": "#93000a",
+                      "primary-fixed-dim": "#6be026",
+                      "surface-tint": "#2b6c00"
+              },
+              "borderRadius": {
+                      "DEFAULT": "1rem",
+                      "lg": "2rem",
+                      "xl": "3rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "base": "8px",
+                      "xs": "4px",
+                      "sm": "12px",
+                      "xl": "64px",
+                      "gutter": "20px",
+                      "lg": "40px",
+                      "md": "24px",
+                      "margin": "24px"
+              },
+              "fontFamily": {
+                      "body-md": [
+                              "Atkinson Hyperlegible Next"
+                      ],
+                      "headline-md": [
+                              "Bricolage Grotesque"
+                      ],
+                      "headline-lg": [
+                              "Bricolage Grotesque"
+                      ],
+                      "body-lg": [
+                              "Atkinson Hyperlegible Next"
+                      ],
+                      "display": [
+                              "Bricolage Grotesque"
+                      ],
+                      "label-bold": [
+                              "Atkinson Hyperlegible Next"
+                      ]
+              },
+              "fontSize": {
+                      "body-md": [
+                              "18px",
+                              {
+                                      "lineHeight": "1.6",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "headline-md": [
+                              "26px",
+                              {
+                                      "lineHeight": "1.3",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "headline-lg": [
+                              "32px",
+                              {
+                                      "lineHeight": "1.2",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "body-lg": [
+                              "20px",
+                              {
+                                      "lineHeight": "1.6",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "display": [
+                              "40px",
+                              {
+                                      "lineHeight": "1.2",
+                                      "letterSpacing": "-0.02em",
+                                      "fontWeight": "800"
+                              }
+                      ],
+                      "label-bold": [
+                              "16px",
+                              {
+                                      "lineHeight": "1.2",
+                                      "fontWeight": "700"
+                              }
+                      ]
+              }
+            }
+          }
+        }
+    </script>
+<style>
+        /* 3D Button Effect styles */
+        .btn-3d {
+            border-bottom-width: 4px;
+            transition: all 0.1s ease;
+        }
+        .btn-3d:active {
+            transform: translateY(4px);
+            border-bottom-width: 0px;
+            margin-bottom: 4px; /* to compensate for border loss and keep flow */
+        }
+        
+        .card-3d {
+            border-bottom-width: 4px;
+            transition: all 0.1s ease;
+        }
+        .card-3d.selected {
+             border-color: theme('colors.primary-container');
+             background-color: theme('colors.surface-container');
+             border-bottom-color: theme('colors.primary');
+        }
+        
+        /* Village background pattern */
+        .village-bg {
+            background-color: #F7F7F7;
+            background-image: 
+                radial-gradient(circle at 50% 100%, #EDF7E7 0%, transparent 60%),
+                radial-gradient(circle at 100% 50%, #EDF7E7 0%, transparent 50%),
+                radial-gradient(circle at 0% 0%, #EDF7E7 0%, transparent 40%);
+            background-size: 100vw 100vh;
+            background-attachment: fixed;
+        }
+    </style>
+</head>
+<body class="village-bg text-on-surface font-body-md min-h-screen flex flex-col items-center">
+<!-- Top App Bar (Modified for transactional flow - back button instead of leading icon, suppressed trailing) -->
+<header class="bg-surface text-primary font-headline-md w-full px-margin py-base max-w-[800px] mx-auto sticky top-0 z-10 flex justify-between items-center shadow-sm">
+<button class="text-on-surface-variant hover:bg-surface-container-high p-2 rounded-full transition-colors flex items-center justify-center">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">arrow_back</span>
+</button>
+<span class="font-headline-md text-headline-md font-bold text-primary text-center flex-grow">Mindly</span>
+<div class="w-10"></div> <!-- Spacer for balance -->
+</header>
+<!-- Main Content Canvas -->
+<main class="w-full max-w-[800px] px-margin py-lg flex-grow flex flex-col">
+<div class="text-center mb-lg">
+<h1 class="font-display text-display text-on-surface mb-sm">Which language feels most comfortable?</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant">We'll set up your village in this language.</p>
+</div>
+<!-- Language Selection List -->
+<div class="flex flex-col gap-sm mb-xl flex-grow w-full max-w-md mx-auto">
+<!-- Language Card: Assamese -->
+<button class="card-3d w-full bg-surface-container-lowest border-2 border-outline-variant border-b-outline rounded-xl p-md flex flex-row items-center justify-between gap-sm hover:bg-surface-container-low focus:outline-none focus:ring-2 focus:ring-primary text-left group">
+<span class="font-headline-md text-headline-md text-on-surface group-[.selected]:text-primary">অসমীয়া</span>
+<span class="font-body-md text-body-md text-on-surface-variant group-[.selected]:text-primary font-bold">Assamese</span>
+</button>
+<!-- Language Card: Bengali -->
+<button class="card-3d w-full bg-surface-container-lowest border-2 border-outline-variant border-b-outline rounded-xl p-md flex flex-row items-center justify-between gap-sm hover:bg-surface-container-low focus:outline-none focus:ring-2 focus:ring-primary text-left group selected">
+<span class="font-headline-md text-headline-md text-on-surface group-[.selected]:text-primary">বাংলা</span>
+<span class="font-body-md text-body-md text-on-surface-variant group-[.selected]:text-primary font-bold">Bengali</span>
+</button>
+<!-- Language Card: Bodo -->
+<button class="card-3d w-full bg-surface-container-lowest border-2 border-outline-variant border-b-outline rounded-xl p-md flex flex-row items-center justify-between gap-sm hover:bg-surface-container-low focus:outline-none focus:ring-2 focus:ring-primary text-left group">
+<span class="font-headline-md text-headline-md text-on-surface group-[.selected]:text-primary">बर'</span>
+<span class="font-body-md text-body-md text-on-surface-variant group-[.selected]:text-primary font-bold">Bodo</span>
+</button>
+<!-- Language Card: Meitei -->
+<button class="card-3d w-full bg-surface-container-lowest border-2 border-outline-variant border-b-outline rounded-xl p-md flex flex-row items-center justify-between gap-sm hover:bg-surface-container-low focus:outline-none focus:ring-2 focus:ring-primary text-left group">
+<span class="font-headline-md text-headline-md text-on-surface group-[.selected]:text-primary">ꯃꯤꯇꯩꯂꯣꯟ</span>
+<span class="font-body-md text-body-md text-on-surface-variant group-[.selected]:text-primary font-bold">Meitei/Manipuri</span>
+</button>
+<!-- Language Card: Khasi -->
+<button class="card-3d w-full bg-surface-container-lowest border-2 border-outline-variant border-b-outline rounded-xl p-md flex flex-row items-center justify-between gap-sm hover:bg-surface-container-low focus:outline-none focus:ring-2 focus:ring-primary text-left group">
+<span class="font-headline-md text-headline-md text-on-surface group-[.selected]:text-primary">Khasi</span>
+<span class="font-body-md text-body-md text-on-surface-variant group-[.selected]:text-primary font-bold">Khasi</span>
+</button>
+<!-- Language Card: Mizo -->
+<button class="card-3d w-full bg-surface-container-lowest border-2 border-outline-variant border-b-outline rounded-xl p-md flex flex-row items-center justify-between gap-sm hover:bg-surface-container-low focus:outline-none focus:ring-2 focus:ring-primary text-left group">
+<span class="font-headline-md text-headline-md text-on-surface group-[.selected]:text-primary">Mizo ṭawng</span>
+<span class="font-body-md text-body-md text-on-surface-variant group-[.selected]:text-primary font-bold">Mizo</span>
+</button>
+<!-- Language Card: Nepali -->
+<button class="card-3d w-full bg-surface-container-lowest border-2 border-outline-variant border-b-outline rounded-xl p-md flex flex-row items-center justify-between gap-sm hover:bg-surface-container-low focus:outline-none focus:ring-2 focus:ring-primary text-left group">
+<span class="font-headline-md text-headline-md text-on-surface group-[.selected]:text-primary">नेपाली</span>
+<span class="font-body-md text-body-md text-on-surface-variant group-[.selected]:text-primary font-bold">Nepali</span>
+</button>
+<!-- Language Card: Garo -->
+<button class="card-3d w-full bg-surface-container-lowest border-2 border-outline-variant border-b-outline rounded-xl p-md flex flex-row items-center justify-between gap-sm hover:bg-surface-container-low focus:outline-none focus:ring-2 focus:ring-primary text-left group">
+<span class="font-headline-md text-headline-md text-on-surface group-[.selected]:text-primary">A·chik</span>
+<span class="font-body-md text-body-md text-on-surface-variant group-[.selected]:text-primary font-bold">Garo</span>
+</button>
+<!-- Language Card: Kokborok -->
+<button class="card-3d w-full bg-surface-container-lowest border-2 border-outline-variant border-b-outline rounded-xl p-md flex flex-row items-center justify-between gap-sm hover:bg-surface-container-low focus:outline-none focus:ring-2 focus:ring-primary text-left group">
+<span class="font-headline-md text-headline-md text-on-surface group-[.selected]:text-primary">ককবরক</span>
+<span class="font-body-md text-body-md text-on-surface-variant group-[.selected]:text-primary font-bold">Kokborok</span>
+</button>
+</div>
+<!-- Bottom Action Area (Sticky to bottom of viewport or content) -->
+<div class="mt-auto pt-md pb-margin sticky bottom-0 bg-gradient-to-t from-[#F7F7F7] via-[#F7F7F7] to-transparent w-full">
+<button class="btn-3d w-full bg-primary-container text-on-primary-container border-on-primary-fixed-variant font-label-bold text-label-bold py-sm px-lg rounded-xl min-h-[64px] flex items-center justify-center focus:outline-none focus:ring-4 focus:ring-primary-fixed max-w-md mx-auto">
+                Continue
+            </button>
+</div>
+</main>
+<script>
+        // Simple script to handle selection toggling for demonstration
+        const cards = document.querySelectorAll('.card-3d');
+        cards.forEach(card => {
+            card.addEventListener('click', () => {
+                cards.forEach(c => c.classList.remove('selected'));
+                card.classList.add('selected');
+            });
+        });
+    </script>
+</body></html>

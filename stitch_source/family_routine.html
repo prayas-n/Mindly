@@ -1,0 +1,297 @@
+<!DOCTYPE html><html class="light" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Manage Routine - Mindly</title>
+<!-- Google Fonts: Bricolage Grotesque & Atkinson Hyperlegible Next -->
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,700;1,400;1,700&amp;family=Bricolage+Grotesque:opsz,wght@12..96,200..800&amp;display=swap" rel="stylesheet">
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Theme Configuration -->
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary-container": "#58cc02",
+                        "tertiary-fixed": "#ffdf92",
+                        "outline-variant": "#becbb1",
+                        "inverse-primary": "#6be026",
+                        "tertiary": "#755b00",
+                        "secondary-fixed-dim": "#88ceff",
+                        "on-tertiary-fixed": "#241a00",
+                        "on-error": "#ffffff",
+                        "on-surface-variant": "#3f4a36",
+                        "surface-container-high": "#e8e8e8",
+                        "inverse-surface": "#2f3131",
+                        "background": "#f9f9f9",
+                        "surface": "#f9f9f9",
+                        "on-secondary": "#ffffff",
+                        "on-secondary-container": "#004666",
+                        "on-primary": "#ffffff",
+                        "secondary-container": "#2fb8ff",
+                        "on-tertiary-fixed-variant": "#594400",
+                        "on-error-container": "#93000a",
+                        "secondary": "#006590",
+                        "surface-dim": "#dadada",
+                        "surface-container-highest": "#e2e2e2",
+                        "on-primary-container": "#1e5000",
+                        "on-primary-fixed": "#082100",
+                        "on-surface": "#1a1c1c",
+                        "surface-bright": "#f9f9f9",
+                        "primary": "#2b6c00",
+                        "on-tertiary": "#ffffff",
+                        "outline": "#6f7b64",
+                        "error": "#ba1a1a",
+                        "tertiary-container": "#ddad00",
+                        "on-secondary-fixed": "#001e2e",
+                        "on-primary-fixed-variant": "#1f5100",
+                        "tertiary-fixed-dim": "#f4bf00",
+                        "primary-fixed-dim": "#6be026",
+                        "primary-fixed": "#87fe45",
+                        "on-tertiary-container": "#574300",
+                        "error-container": "#ffdad6",
+                        "surface-container-lowest": "#ffffff",
+                        "on-background": "#1a1c1c",
+                        "secondary-fixed": "#c8e6ff",
+                        "surface-container-low": "#f3f3f3",
+                        "surface-container": "#eeeeee",
+                        "on-secondary-fixed-variant": "#004c6e",
+                        "surface-tint": "#2b6c00",
+                        "inverse-on-surface": "#f1f1f1",
+                        "surface-variant": "#e2e2e2"
+                    },
+                    borderRadius: {
+                        "DEFAULT": "1rem",
+                        "lg": "2rem",
+                        "xl": "3rem",
+                        "full": "9999px"
+                    },
+                    spacing: {
+                        "xl": "64px",
+                        "margin": "24px",
+                        "base": "8px",
+                        "xs": "4px",
+                        "sm": "12px",
+                        "gutter": "20px",
+                        "md": "24px",
+                        "lg": "40px"
+                    },
+                    fontFamily: {
+                        "display": ["Bricolage Grotesque"],
+                        "headline-lg": ["Bricolage Grotesque"],
+                        "label-bold": ["Atkinson Hyperlegible Next"],
+                        "headline-md": ["Bricolage Grotesque"],
+                        "body-lg": ["Atkinson Hyperlegible Next"],
+                        "body-md": ["Atkinson Hyperlegible Next"]
+                    },
+                    fontSize: {
+                        "display": ["40px", { lineHeight: "1.2", letterSpacing: "-0.02em", fontWeight: "800" }],
+                        "headline-lg": ["32px", { lineHeight: "1.2", fontWeight: "700" }],
+                        "label-bold": ["16px", { lineHeight: "1.2", fontWeight: "700" }],
+                        "headline-md": ["26px", { lineHeight: "1.3", fontWeight: "700" }],
+                        "body-lg": ["20px", { lineHeight: "1.6", fontWeight: "400" }],
+                        "body-md": ["18px", { lineHeight: "1.6", fontWeight: "400" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        /* Base styles for the tactile 3D effect on interactive elements */
+        .tactile-btn {
+            border-bottom-width: 4px;
+            transition: all 0.1s ease-in-out;
+        }
+        .tactile-btn:active {
+            border-bottom-width: 0px;
+            transform: translateY(4px);
+            margin-bottom: 4px; /* Compensate for lost border to prevent layout shift */
+        }
+        
+        /* Material Icon default style */
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .icon-fill {
+            font-variation-settings: 'FILL' 1;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md antialiased min-h-screen flex flex-col relative overflow-x-hidden">
+<!-- TopAppBar -->
+<!-- JSON mapped: bg-surface, border-b-2 border-outline-variant, flex flex-row, max-w-[800px], text-primary -->
+<header class="bg-surface border-b-2 border-outline-variant w-full sticky top-0 z-40">
+<div class="flex justify-between items-center w-full px-margin py-base max-w-[800px] mx-auto">
+<!-- Leading Icon -->
+<button aria-label="Menu" class="w-12 h-12 flex items-center justify-center rounded-full hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined text-on-surface-variant text-[28px]" data-icon="park">park</span>
+</button>
+<!-- Headline / Brand -->
+<h1 class="font-headline-md text-headline-md font-bold text-primary dark:text-inverse-primary text-center tracking-tight">
+                Mindly
+            </h1>
+<!-- Trailing Action -->
+<button aria-label="Notifications" class="w-12 h-12 flex items-center justify-center rounded-full hover:bg-surface-container-high transition-colors relative">
+<div class="absolute top-2 right-1 bg-tertiary-fixed text-on-tertiary-fixed text-xs font-label-bold px-1.5 py-0.5 rounded-full border-2 border-surface">
+                    12
+                </div>
+<span class="material-symbols-outlined text-on-surface-variant text-[28px]" data-icon="notifications">notifications</span>
+</button>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-grow w-full max-w-[800px] mx-auto px-margin py-lg flex flex-col gap-lg">
+<!-- Page Header -->
+<div class="flex flex-col gap-sm">
+<h2 class="font-headline-lg text-headline-lg text-on-surface">Manage Routine</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant">Review and update the daily schedule to keep everything on track.</p>
+</div>
+<!-- Routine Cards Container -->
+<div class="flex flex-col gap-md">
+<!-- MORNING CARD -->
+<section class="bg-surface-container-lowest border-2 border-surface-variant rounded-xl p-md flex flex-col gap-md shadow-sm"><button class="w-full flex items-center justify-between gap-sm border-b-2 border-surface-variant pb-sm hover:bg-surface-container-low transition-colors rounded-t-lg" onclick="this.nextElementSibling.classList.toggle('hidden'); this.querySelector('.chevron').classList.toggle('rotate-180')">
+<div class="flex items-center gap-sm">
+<div class="w-12 h-12 rounded-full bg-tertiary-fixed flex items-center justify-center">
+<span class="material-symbols-outlined text-on-tertiary-fixed icon-fill text-[24px]">wb_sunny</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-on-surface">Morning</h3>
+</div>
+<span class="material-symbols-outlined chevron transition-transform duration-200 text-on-surface-variant rotate-180">expand_more</span>
+</button>
+<div class="accordion-content flex flex-col gap-md mt-md hidden">
+<div class="flex flex-col gap-sm">
+<div class="flex items-center justify-between bg-surface-container-low border-2 border-surface-variant rounded-lg p-sm hover:border-outline-variant transition-colors group cursor-pointer">
+<div class="flex items-center gap-md">
+<div class="font-label-bold text-label-bold text-on-surface-variant w-20">8:00 AM</div>
+<div class="font-body-md text-body-md text-on-surface">Breakfast &amp; Medication</div>
+</div>
+<button aria-label="Edit Task" class="w-10 h-10 flex items-center justify-center rounded-full text-on-surface-variant group-hover:bg-surface-container-highest transition-colors">
+<span class="material-symbols-outlined text-[20px]">edit</span>
+</button>
+</div>
+<div class="flex items-center justify-between bg-surface-container-low border-2 border-surface-variant rounded-lg p-sm hover:border-outline-variant transition-colors group cursor-pointer">
+<div class="flex items-center gap-md">
+<div class="font-label-bold text-label-bold text-on-surface-variant w-20">9:30 AM</div>
+<div class="font-body-md text-body-md text-on-surface">Light Stretching Exercise</div>
+</div>
+<button aria-label="Edit Task" class="w-10 h-10 flex items-center justify-center rounded-full text-on-surface-variant group-hover:bg-surface-container-highest transition-colors">
+<span class="material-symbols-outlined text-[20px]">edit</span>
+</button>
+</div>
+</div>
+<button class="tactile-btn mt-xs w-full bg-surface-container-high border-outline-variant text-on-surface-variant font-label-bold text-label-bold py-sm rounded-lg flex items-center justify-center gap-xs hover:bg-surface-variant border-x-2 border-t-2">
+<span class="material-symbols-outlined text-[20px]">add</span>
+Add Task
+</button>
+</div></section>
+<!-- AFTERNOON CARD -->
+<section class="bg-surface-container-lowest border-2 border-surface-variant rounded-xl p-md flex flex-col gap-md shadow-sm"><button class="w-full flex items-center justify-between gap-sm border-b-2 border-surface-variant pb-sm hover:bg-surface-container-low transition-colors rounded-t-lg" onclick="this.nextElementSibling.classList.toggle('hidden'); this.querySelector('.chevron').classList.toggle('rotate-180')">
+<div class="flex items-center gap-sm">
+<div class="w-12 h-12 rounded-full bg-secondary-fixed text-on-secondary-fixed flex items-center justify-center">
+<span class="material-symbols-outlined icon-fill text-[24px]">sunny</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-on-surface">Afternoon</h3>
+</div>
+<span class="material-symbols-outlined chevron transition-transform duration-200 text-on-surface-variant">expand_more</span>
+</button>
+<div class="accordion-content flex flex-col gap-md mt-md hidden">
+<div class="flex flex-col gap-sm">
+<div class="flex items-center justify-between bg-surface-container-low border-2 border-surface-variant rounded-lg p-sm hover:border-outline-variant transition-colors group cursor-pointer">
+<div class="flex items-center gap-md">
+<div class="font-label-bold text-label-bold text-on-surface-variant w-20">1:00 PM</div>
+<div class="font-body-md text-body-md text-on-surface">Lunch Preparation</div>
+</div>
+<button aria-label="Edit Task" class="w-10 h-10 flex items-center justify-center rounded-full text-on-surface-variant group-hover:bg-surface-container-highest transition-colors">
+<span class="material-symbols-outlined text-[20px]">edit</span>
+</button>
+</div>
+<div class="flex items-center justify-between bg-surface-container-low border-2 border-surface-variant rounded-lg p-sm hover:border-outline-variant transition-colors group cursor-pointer">
+<div class="flex items-center gap-md">
+<div class="font-label-bold text-label-bold text-on-surface-variant w-20">3:30 PM</div>
+<div class="font-body-md text-body-md text-on-surface">Garden Walk &amp; Hydration</div>
+</div>
+<button aria-label="Edit Task" class="w-10 h-10 flex items-center justify-center rounded-full text-on-surface-variant group-hover:bg-surface-container-highest transition-colors">
+<span class="material-symbols-outlined text-[20px]">edit</span>
+</button>
+</div>
+</div>
+<button class="tactile-btn mt-xs w-full bg-surface-container-high border-outline-variant text-on-surface-variant font-label-bold text-label-bold py-sm rounded-lg flex items-center justify-center gap-xs hover:bg-surface-variant border-x-2 border-t-2">
+<span class="material-symbols-outlined text-[20px]">add</span>
+Add Task
+</button>
+</div></section>
+<!-- EVENING CARD -->
+<section class="bg-surface-container-lowest border-2 border-surface-variant rounded-xl p-md flex flex-col gap-md shadow-sm"><button class="w-full flex items-center justify-between gap-sm border-b-2 border-surface-variant pb-sm hover:bg-surface-container-low transition-colors rounded-t-lg" onclick="this.nextElementSibling.classList.toggle('hidden'); this.querySelector('.chevron').classList.toggle('rotate-180')">
+<div class="flex items-center gap-sm">
+<div class="w-12 h-12 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center">
+<span class="material-symbols-outlined icon-fill text-[24px]">nights_stay</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-on-surface">Evening</h3>
+</div>
+<span class="material-symbols-outlined chevron transition-transform duration-200 text-on-surface-variant">expand_more</span>
+</button>
+<div class="accordion-content hidden flex flex-col gap-md mt-md">
+<div class="flex flex-col gap-sm">
+<div class="flex items-center justify-between bg-surface-container-low border-2 border-surface-variant rounded-lg p-sm hover:border-outline-variant transition-colors group cursor-pointer">
+<div class="flex items-center gap-md">
+<div class="font-label-bold text-label-bold text-on-surface-variant w-20">6:00 PM</div>
+<div class="font-body-md text-body-md text-on-surface">Family Dinner</div>
+</div>
+<button aria-label="Edit Task" class="w-10 h-10 flex items-center justify-center rounded-full text-on-surface-variant group-hover:bg-surface-container-highest transition-colors">
+<span class="material-symbols-outlined text-[20px]">edit</span>
+</button>
+</div>
+</div>
+<button class="tactile-btn mt-xs w-full bg-surface-container-high border-outline-variant text-on-surface-variant font-label-bold text-label-bold py-sm rounded-lg flex items-center justify-center gap-xs hover:bg-surface-variant border-x-2 border-t-2">
+<span class="material-symbols-outlined text-[20px]">add</span>
+Add Task
+</button>
+</div></section><section class="bg-surface-container-lowest border-2 border-surface-variant rounded-xl p-md flex flex-col gap-md shadow-sm"><button class="w-full flex items-center justify-between gap-sm border-b-2 border-surface-variant pb-sm hover:bg-surface-container-low transition-colors rounded-t-lg" onclick="this.nextElementSibling.classList.toggle('hidden'); this.querySelector('.chevron').classList.toggle('rotate-180')">
+<div class="flex items-center gap-sm">
+<div class="w-12 h-12 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center">
+<span class="material-symbols-outlined icon-fill text-[24px]">dark_mode</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-on-surface">Night</h3>
+</div>
+<span class="material-symbols-outlined chevron transition-transform duration-200 text-on-surface-variant">expand_more</span>
+</button>
+<div class="accordion-content hidden flex flex-col gap-md mt-md">
+<div class="flex flex-col gap-sm">
+<div class="flex items-center justify-between bg-surface-container-low border-2 border-surface-variant rounded-lg p-sm hover:border-outline-variant transition-colors group cursor-pointer">
+<div class="flex items-center gap-md">
+<div class="font-label-bold text-label-bold text-on-surface-variant w-20">10:00 PM</div>
+<div class="font-body-md text-body-md text-on-surface">Sleep &amp; Rest</div>
+</div>
+<button aria-label="Edit Task" class="w-10 h-10 flex items-center justify-center rounded-full text-on-surface-variant group-hover:bg-surface-container-highest transition-colors">
+<span class="material-symbols-outlined text-[20px]">edit</span>
+</button>
+</div>
+</div>
+<button class="tactile-btn mt-xs w-full bg-surface-container-high border-outline-variant text-on-surface-variant font-label-bold text-label-bold py-sm rounded-lg flex items-center justify-center gap-xs hover:bg-surface-variant border-x-2 border-t-2">
+<span class="material-symbols-outlined text-[20px]">add</span>
+Add Task
+</button>
+</div></section>
+</div>
+<!-- Global Save Action -->
+<div class="pt-lg flex justify-center w-full">
+<button class="tactile-btn bg-primary-container text-on-primary-container border-on-primary-fixed-variant border-x-2 border-t-2 font-headline-md text-headline-md w-full max-w-[300px] py-md rounded-xl shadow-sm hover:brightness-95">
+                Save Changes
+            </button>
+</div>
+</main>
+<!-- BottomNavBar -->
+<!-- JSON mapped: fixed bottom, flex justify-around, bg-surface, border-t-2, etc. -->
+<!-- Semantic Shell: Profile is active as this is an administrative/family task. -->
+
+<!-- Desktop Navigation Cluster (Visible only on md+) -->
+<!-- Mimicking the BottomNav items for desktop within a floating or integrated layout, but suppressing here to prioritize canvas per instructions, relying on TopAppBar for main actions -->
+
+
+</body></html>

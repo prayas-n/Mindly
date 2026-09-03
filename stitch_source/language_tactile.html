@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Language Selection - Mindly</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;600;700&amp;family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "on-secondary-fixed": "#001e2e",
+                      "on-primary-container": "#1e5000",
+                      "on-surface-variant": "#3f4a36",
+                      "surface-container": "#eeeeee",
+                      "on-secondary-fixed-variant": "#004c6e",
+                      "surface-container-highest": "#e2e2e2",
+                      "on-secondary-container": "#004666",
+                      "on-primary-fixed": "#082100",
+                      "on-surface": "#1a1c1c",
+                      "secondary": "#006590",
+                      "secondary-container": "#2fb8ff",
+                      "on-secondary": "#ffffff",
+                      "error-container": "#ffdad6",
+                      "tertiary": "#755b00",
+                      "surface-container-low": "#f3f3f3",
+                      "primary-fixed": "#87fe45",
+                      "outline-variant": "#becbb1",
+                      "surface": "#f9f9f9",
+                      "on-primary": "#ffffff",
+                      "on-error": "#ffffff",
+                      "inverse-surface": "#2f3131",
+                      "primary-container": "#58cc02",
+                      "on-tertiary-fixed": "#241a00",
+                      "tertiary-fixed": "#ffdf92",
+                      "on-primary-fixed-variant": "#1f5100",
+                      "primary": "#2b6c00",
+                      "on-tertiary-fixed-variant": "#594400",
+                      "tertiary-container": "#ddad00",
+                      "on-background": "#1a1c1c",
+                      "tertiary-fixed-dim": "#f4bf00",
+                      "on-tertiary-container": "#574300",
+                      "outline": "#6f7b64",
+                      "inverse-primary": "#6be026",
+                      "background": "#f9f9f9",
+                      "on-tertiary": "#ffffff",
+                      "surface-dim": "#dadada",
+                      "surface-container-high": "#e8e8e8",
+                      "inverse-on-surface": "#f1f1f1",
+                      "secondary-fixed-dim": "#88ceff",
+                      "surface-variant": "#e2e2e2",
+                      "surface-container-lowest": "#ffffff",
+                      "secondary-fixed": "#c8e6ff",
+                      "surface-bright": "#f9f9f9",
+                      "error": "#ba1a1a",
+                      "on-error-container": "#93000a",
+                      "primary-fixed-dim": "#6be026",
+                      "surface-tint": "#2b6c00"
+              },
+              "borderRadius": {
+                      "DEFAULT": "1rem",
+                      "lg": "2rem",
+                      "xl": "3rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "base": "8px",
+                      "xs": "4px",
+                      "sm": "12px",
+                      "xl": "64px",
+                      "gutter": "20px",
+                      "lg": "40px",
+                      "md": "24px",
+                      "margin": "24px"
+              },
+              "fontFamily": {
+                      "body-md": [
+                              "Atkinson Hyperlegible Next"
+                      ],
+                      "headline-md": [
+                              "Bricolage Grotesque"
+                      ],
+                      "headline-lg": [
+                              "Bricolage Grotesque"
+                      ],
+                      "body-lg": [
+                              "Atkinson Hyperlegible Next"
+                      ],
+                      "display": [
+                              "Bricolage Grotesque"
+                      ],
+                      "label-bold": [
+                              "Atkinson Hyperlegible Next"
+                      ]
+              },
+              "fontSize": {
+                      "body-md": [
+                              "18px",
+                              {
+                                      "lineHeight": "1.6",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "headline-md": [
+                              "26px",
+                              {
+                                      "lineHeight": "1.3",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "headline-lg": [
+                              "32px",
+                              {
+                                      "lineHeight": "1.2",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "body-lg": [
+                              "20px",
+                              {
+                                      "lineHeight": "1.6",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "display": [
+                              "36px",
+                              {
+                                      "lineHeight": "1.2",
+                                      "letterSpacing": "-0.02em",
+                                      "fontWeight": "800"
+                              }
+                      ],
+                      "label-bold": [
+                              "16px",
+                              {
+                                      "lineHeight": "1.2",
+                                      "fontWeight": "700"
+                              }
+                      ]
+              }
+            }
+          }
+        }
+    </script>
+<style>
+        /* 3D Button Effect styles */
+        .btn-3d {
+            box-shadow: 0 4px 0 #1e5000;
+            transition: all 0.1s ease;
+        }
+        .btn-3d:active {
+            transform: translateY(3px);
+            box-shadow: 0 1px 0 #1e5000;
+        }
+        
+        .card-3d {
+            box-shadow: 0 4px 0 #becbb1;
+            transition: all 0.12s ease;
+        }
+        .card-3d:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 5px 0 #becbb1;
+        }
+        .card-3d:active {
+            transform: translateY(3px);
+            box-shadow: 0 1px 0 #becbb1;
+        }
+        .card-3d.selected {
+            border-color: #2fb8ff;
+            background-color: #f0f9ff;
+            box-shadow: 0 4px 0 #006590;
+        }
+        .card-3d.selected:active {
+            box-shadow: 0 1px 0 #006590;
+        }
+
+        /* Speaker tactile button */
+        .audio-btn {
+            box-shadow: 0 2px 0 #becbb1;
+            transition: all 0.1s ease;
+        }
+        .audio-btn:active {
+            transform: translateY(2px);
+            box-shadow: 0 0 0 transparent;
+        }
+        
+        /* Village background pattern */
+        .village-bg {
+            background-color: #F7F7F7;
+            background-image: 
+                radial-gradient(circle at 50% 100%, #EDF7E7 0%, transparent 60%),
+                radial-gradient(circle at 100% 50%, #EDF7E7 0%, transparent 50%),
+                radial-gradient(circle at 0% 0%, #EDF7E7 0%, transparent 40%);
+            background-size: 100vw 100vh;
+            background-attachment: fixed;
+        }
+    </style>
+</head>
+<body class="village-bg text-on-surface font-body-md min-h-screen flex flex-col items-center">
+<!-- Top App Bar -->
+<header class="bg-surface/95 backdrop-blur text-primary font-headline-md w-full px-margin py-base max-w-[560px] mx-auto sticky top-0 z-20 flex justify-between items-center border-b border-surface-container-high">
+<button aria-label="Go back" class="text-on-surface-variant hover:bg-surface-container-high p-2 rounded-full transition-colors flex items-center justify-center active:scale-95">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">arrow_back</span>
+</button>
+<span class="font-headline-md text-headline-md font-bold text-primary text-center flex-grow">Mindly</span>
+<div class="w-10"></div> <!-- Spacer for balance -->
+</header>
+<!-- Main Content Canvas -->
+<main class="w-full max-w-[560px] px-margin pt-md pb-6 flex-grow flex flex-col">
+<div class="text-center mb-md">
+<h1 class="font-display text-display text-on-surface mb-xs tracking-tight">Which language feels most comfortable?</h1>
+<p class="font-body-md text-body-md text-on-surface-variant">We'll set up your village in this language.</p>
+</div>
+<!-- Language Selection Vertical List -->
+<div aria-label="Choose your preferred language" class="flex flex-col gap-3.5 mb-28 flex-grow" id="language-list" role="radiogroup">
+<!-- 1. English -->
+<div aria-checked="false" class="card-3d bg-surface-container-lowest border-2 border-outline-variant rounded-2xl p-3.5 sm:p-4 flex items-center justify-between gap-3 cursor-pointer group" data-lang="en" role="radio" tabindex="0">
+<div class="flex items-center gap-3.5 min-w-0">
+<button aria-label="Hear pronunciation for English" class="audio-btn bg-surface-container-low hover:bg-surface-container text-on-surface-variant group-[.selected]:text-secondary group-[.selected]:bg-secondary-fixed/50 w-11 h-11 rounded-xl flex items-center justify-center flex-shrink-0 border border-outline-variant" title="Hear English">
+<span class="material-symbols-outlined text-[22px]">volume_up</span>
+</button>
+<div class="flex flex-col min-w-0 text-left">
+<span class="font-headline-md text-[22px] leading-tight font-bold text-on-surface group-[.selected]:text-secondary">English</span>
+<span class="font-body-md text-sm text-on-surface-variant">Default • International</span>
+</div>
+</div>
+<div class="radio-indicator w-7 h-7 rounded-full border-2 border-outline-variant flex items-center justify-center flex-shrink-0 group-[.selected]:border-secondary group-[.selected]:bg-secondary transition-colors">
+<span class="material-symbols-outlined text-white text-lg font-bold opacity-0 group-[.selected]:opacity-100 scale-75 group-[.selected]:scale-100 transition-all">check</span>
+</div>
+</div>
+<!-- 2. Hindi -->
+<div aria-checked="false" class="card-3d bg-surface-container-lowest border-2 border-outline-variant rounded-2xl p-3.5 sm:p-4 flex items-center justify-between gap-3 cursor-pointer group" data-lang="hi" role="radio" tabindex="0">
+<div class="flex items-center gap-3.5 min-w-0">
+<button aria-label="Hear pronunciation for Hindi" class="audio-btn bg-surface-container-low hover:bg-surface-container text-on-surface-variant group-[.selected]:text-secondary group-[.selected]:bg-secondary-fixed/50 w-11 h-11 rounded-xl flex items-center justify-center flex-shrink-0 border border-outline-variant" title="Hear Hindi">
+<span class="material-symbols-outlined text-[22px]">volume_up</span>
+</button>
+<div class="flex flex-col min-w-0 text-left">
+<span class="font-headline-md text-[22px] leading-tight font-bold text-on-surface group-[.selected]:text-secondary">हिन्दी</span>
+<span class="font-body-md text-sm text-on-surface-variant">Hindi</span>
+</div>
+</div>
+<div class="radio-indicator w-7 h-7 rounded-full border-2 border-outline-variant flex items-center justify-center flex-shrink-0 group-[.selected]:border-secondary group-[.selected]:bg-secondary transition-colors">
+<span class="material-symbols-outlined text-white text-lg font-bold opacity-0 group-[.selected]:opacity-100 scale-75 group-[.selected]:scale-100 transition-all">check</span>
+</div>
+</div>
+<!-- 3. Bengali (Selected by default) -->
+<div aria-checked="true" class="card-3d bg-surface-container-lowest border-2 border-outline-variant rounded-2xl p-3.5 sm:p-4 flex items-center justify-between gap-3 cursor-pointer group selected" data-lang="bn" role="radio" tabindex="0">
+<div class="flex items-center gap-3.5 min-w-0">
+<button aria-label="Hear pronunciation for Bengali" class="audio-btn bg-surface-container-low hover:bg-surface-container text-on-surface-variant group-[.selected]:text-secondary group-[.selected]:bg-secondary-fixed/50 w-11 h-11 rounded-xl flex items-center justify-center flex-shrink-0 border border-outline-variant" title="Hear Bengali">
+<span class="material-symbols-outlined text-[22px]">volume_up</span>
+</button>
+<div class="flex flex-col min-w-0 text-left">
+<span class="font-headline-md text-[22px] leading-tight font-bold text-on-surface group-[.selected]:text-secondary">বাংলা</span>
+<span class="font-body-md text-sm text-on-surface-variant">Bengali</span>
+</div>
+</div>
+<div class="radio-indicator w-7 h-7 rounded-full border-2 border-outline-variant flex items-center justify-center flex-shrink-0 group-[.selected]:border-secondary group-[.selected]:bg-secondary transition-colors">
+<span class="material-symbols-outlined text-white text-lg font-bold opacity-0 group-[.selected]:opacity-100 scale-75 group-[.selected]:scale-100 transition-all">check</span>
+</div>
+</div>
+<!-- 4. Assamese -->
+<div aria-checked="false" class="card-3d bg-surface-container-lowest border-2 border-outline-variant rounded-2xl p-3.5 sm:p-4 flex items-center justify-between gap-3 cursor-pointer group" data-lang="as" role="radio" tabindex="0">
+<div class="flex items-center gap-3.5 min-w-0">
+<button aria-label="Hear pronunciation for Assamese" class="audio-btn bg-surface-container-low hover:bg-surface-container text-on-surface-variant group-[.selected]:text-secondary group-[.selected]:bg-secondary-fixed/50 w-11 h-11 rounded-xl flex items-center justify-center flex-shrink-0 border border-outline-variant" title="Hear Assamese">
+<span class="material-symbols-outlined text-[22px]">volume_up</span>
+</button>
+<div class="flex flex-col min-w-0 text-left">
+<span class="font-headline-md text-[22px] leading-tight font-bold text-on-surface group-[.selected]:text-secondary">অসমীয়া</span>
+<span class="font-body-md text-sm text-on-surface-variant">Assamese</span>
+</div>
+</div>
+<div class="radio-indicator w-7 h-7 rounded-full border-2 border-outline-variant flex items-center justify-center flex-shrink-0 group-[.selected]:border-secondary group-[.selected]:bg-secondary transition-colors">
+<span class="material-symbols-outlined text-white text-lg font-bold opacity-0 group-[.selected]:opacity-100 scale-75 group-[.selected]:scale-100 transition-all">check</span>
+</div>
+</div>
+<!-- 5. Bodo -->
+<div aria-checked="false" class="card-3d bg-surface-container-lowest border-2 border-outline-variant rounded-2xl p-3.5 sm:p-4 flex items-center justify-between gap-3 cursor-pointer group" data-lang="brx" role="radio" tabindex="0">
+<div class="flex items-center gap-3.5 min-w-0">
+<button aria-label="Hear pronunciation for Bodo" class="audio-btn bg-surface-container-low hover:bg-surface-container text-on-surface-variant group-[.selected]:text-secondary group-[.selected]:bg-secondary-fixed/50 w-11 h-11 rounded-xl flex items-center justify-center flex-shrink-0 border border-outline-variant" title="Hear Bodo">
+<span class="material-symbols-outlined text-[22px]">volume_up</span>
+</button>
+<div class="flex flex-col min-w-0 text-left">
+<span class="font-headline-md text-[22px] leading-tight font-bold text-on-surface group-[.selected]:text-secondary">बर'</span>
+<span class="font-body-md text-sm text-on-surface-variant">Bodo</span>
+</div>
+</div>
+<div class="radio-indicator w-7 h-7 rounded-full border-2 border-outline-variant flex items-center justify-center flex-shrink-0 group-[.selected]:border-secondary group-[.selected]:bg-secondary transition-colors">
+<span class="material-symbols-outlined text-white text-lg font-bold opacity-0 group-[.selected]:opacity-100 scale-75 group-[.selected]:scale-100 transition-all">check</span>
+</div>
+</div>
+<!-- 6. Meitei / Manipuri -->
+<div aria-checked="false" class="card-3d bg-surface-container-lowest border-2 border-outline-variant rounded-2xl p-3.5 sm:p-4 flex items-center justify-between gap-3 cursor-pointer group" data-lang="mni" role="radio" tabindex="0">
+<div class="flex items-center gap-3.5 min-w-0">
+<button aria-label="Hear pronunciation for Meitei" class="audio-btn bg-surface-container-low hover:bg-surface-container text-on-surface-variant group-[.selected]:text-secondary group-[.selected]:bg-secondary-fixed/50 w-11 h-11 rounded-xl flex items-center justify-center flex-shrink-0 border border-outline-variant" title="Hear Meitei">
+<span class="material-symbols-outlined text-[22px]">volume_up</span>
+</button>
+<div class="flex flex-col min-w-0 text-left">
+<span class="font-headline-md text-[22px] leading-tight font-bold text-on-surface group-[.selected]:text-secondary">ꯃꯤꯇꯩꯂꯣꯟ</span>
+<span class="font-body-md text-sm text-on-surface-variant">Meitei / Manipuri</span>
+</div>
+</div>
+<div class="radio-indicator w-7 h-7 rounded-full border-2 border-outline-variant flex items-center justify-center flex-shrink-0 group-[.selected]:border-secondary group-[.selected]:bg-secondary transition-colors">
+<span class="material-symbols-outlined text-white text-lg font-bold opacity-0 group-[.selected]:opacity-100 scale-75 group-[.selected]:scale-100 transition-all">check</span>
+</div>
+</div>
+<!-- 7. Khasi -->
+<div aria-checked="false" class="card-3d bg-surface-container-lowest border-2 border-outline-variant rounded-2xl p-3.5 sm:p-4 flex items-center justify-between gap-3 cursor-pointer group" data-lang="kha" role="radio" tabindex="0">
+<div class="flex items-center gap-3.5 min-w-0">
+<button aria-label="Hear pronunciation for Khasi" class="audio-btn bg-surface-container-low hover:bg-surface-container text-on-surface-variant group-[.selected]:text-secondary group-[.selected]:bg-secondary-fixed/50 w-11 h-11 rounded-xl flex items-center justify-center flex-shrink-0 border border-outline-variant" title="Hear Khasi">
+<span class="material-symbols-outlined text-[22px]">volume_up</span>
+</button>
+<div class="flex flex-col min-w-0 text-left">
+<span class="font-headline-md text-[22px] leading-tight font-bold text-on-surface group-[.selected]:text-secondary">Khasi</span>
+<span class="font-body-md text-sm text-on-surface-variant">Ka Ktien Khasi</span>
+</div>
+</div>
+<div class="radio-indicator w-7 h-7 rounded-full border-2 border-outline-variant flex items-center justify-center flex-shrink-0 group-[.selected]:border-secondary group-[.selected]:bg-secondary transition-colors">
+<span class="material-symbols-outlined text-white text-lg font-bold opacity-0 group-[.selected]:opacity-100 scale-75 group-[.selected]:scale-100 transition-all">check</span>
+</div>
+</div>
+<!-- 8. Mizo -->
+<div aria-checked="false" class="card-3d bg-surface-container-lowest border-2 border-outline-variant rounded-2xl p-3.5 sm:p-4 flex items-center justify-between gap-3 cursor-pointer group" data-lang="lus" role="radio" tabindex="0">
+<div class="flex items-center gap-3.5 min-w-0">
+<button aria-label="Hear pronunciation for Mizo" class="audio-btn bg-surface-container-low hover:bg-surface-container text-on-surface-variant group-[.selected]:text-secondary group-[.selected]:bg-secondary-fixed/50 w-11 h-11 rounded-xl flex items-center justify-center flex-shrink-0 border border-outline-variant" title="Hear Mizo">
+<span class="material-symbols-outlined text-[22px]">volume_up</span>
+</button>
+<div class="flex flex-col min-w-0 text-left">
+<span class="font-headline-md text-[22px] leading-tight font-bold text-on-surface group-[.selected]:text-secondary">Mizo ṭawng</span>
+<span class="font-body-md text-sm text-on-surface-variant">Mizo</span>
+</div>
+</div>
+<div class="radio-indicator w-7 h-7 rounded-full border-2 border-outline-variant flex items-center justify-center flex-shrink-0 group-[.selected]:border-secondary group-[.selected]:bg-secondary transition-colors">
+<span class="material-symbols-outlined text-white text-lg font-bold opacity-0 group-[.selected]:opacity-100 scale-75 group-[.selected]:scale-100 transition-all">check</span>
+</div>
+</div>
+<!-- 9. Nepali -->
+<div aria-checked="false" class="card-3d bg-surface-container-lowest border-2 border-outline-variant rounded-2xl p-3.5 sm:p-4 flex items-center justify-between gap-3 cursor-pointer group" data-lang="ne" role="radio" tabindex="0">
+<div class="flex items-center gap-3.5 min-w-0">
+<button aria-label="Hear pronunciation for Nepali" class="audio-btn bg-surface-container-low hover:bg-surface-container text-on-surface-variant group-[.selected]:text-secondary group-[.selected]:bg-secondary-fixed/50 w-11 h-11 rounded-xl flex items-center justify-center flex-shrink-0 border border-outline-variant" title="Hear Nepali">
+<span class="material-symbols-outlined text-[22px]">volume_up</span>
+</button>
+<div class="flex flex-col min-w-0 text-left">
+<span class="font-headline-md text-[22px] leading-tight font-bold text-on-surface group-[.selected]:text-secondary">नेपाली</span>
+<span class="font-body-md text-sm text-on-surface-variant">Nepali</span>
+</div>
+</div>
+<div class="radio-indicator w-7 h-7 rounded-full border-2 border-outline-variant flex items-center justify-center flex-shrink-0 group-[.selected]:border-secondary group-[.selected]:bg-secondary transition-colors">
+<span class="material-symbols-outlined text-white text-lg font-bold opacity-0 group-[.selected]:opacity-100 scale-75 group-[.selected]:scale-100 transition-all">check</span>
+</div>
+</div>
+<!-- 10. Garo -->
+<div aria-checked="false" class="card-3d bg-surface-container-lowest border-2 border-outline-variant rounded-2xl p-3.5 sm:p-4 flex items-center justify-between gap-3 cursor-pointer group" data-lang="grt" role="radio" tabindex="0">
+<div class="flex items-center gap-3.5 min-w-0">
+<button aria-label="Hear pronunciation for Garo" class="audio-btn bg-surface-container-low hover:bg-surface-container text-on-surface-variant group-[.selected]:text-secondary group-[.selected]:bg-secondary-fixed/50 w-11 h-11 rounded-xl flex items-center justify-center flex-shrink-0 border border-outline-variant" title="Hear Garo">
+<span class="material-symbols-outlined text-[22px]">volume_up</span>
+</button>
+<div class="flex flex-col min-w-0 text-left">
+<span class="font-headline-md text-[22px] leading-tight font-bold text-on-surface group-[.selected]:text-secondary">A·chik</span>
+<span class="font-body-md text-sm text-on-surface-variant">Garo</span>
+</div>
+</div>
+<div class="radio-indicator w-7 h-7 rounded-full border-2 border-outline-variant flex items-center justify-center flex-shrink-0 group-[.selected]:border-secondary group-[.selected]:bg-secondary transition-colors">
+<span class="material-symbols-outlined text-white text-lg font-bold opacity-0 group-[.selected]:opacity-100 scale-75 group-[.selected]:scale-100 transition-all">check</span>
+</div>
+</div>
+<!-- 11. Kokborok -->
+<div aria-checked="false" class="card-3d bg-surface-container-lowest border-2 border-outline-variant rounded-2xl p-3.5 sm:p-4 flex items-center justify-between gap-3 cursor-pointer group" data-lang="trp" role="radio" tabindex="0">
+<div class="flex items-center gap-3.5 min-w-0">
+<button aria-label="Hear pronunciation for Kokborok" class="audio-btn bg-surface-container-low hover:bg-surface-container text-on-surface-variant group-[.selected]:text-secondary group-[.selected]:bg-secondary-fixed/50 w-11 h-11 rounded-xl flex items-center justify-center flex-shrink-0 border border-outline-variant" title="Hear Kokborok">
+<span class="material-symbols-outlined text-[22px]">volume_up</span>
+</button>
+<div class="flex flex-col min-w-0 text-left">
+<span class="font-headline-md text-[22px] leading-tight font-bold text-on-surface group-[.selected]:text-secondary">ককবরক</span>
+<span class="font-body-md text-sm text-on-surface-variant">Kokborok</span>
+</div>
+</div>
+<div class="radio-indicator w-7 h-7 rounded-full border-2 border-outline-variant flex items-center justify-center flex-shrink-0 group-[.selected]:border-secondary group-[.selected]:bg-secondary transition-colors">
+<span class="material-symbols-outlined text-white text-lg font-bold opacity-0 group-[.selected]:opacity-100 scale-75 group-[.selected]:scale-100 transition-all">check</span>
+</div>
+</div>
+</div>
+<!-- Sticky Bottom Action Area -->
+<div class="fixed bottom-0 left-0 right-0 max-w-[560px] mx-auto px-margin pt-4 pb-6 bg-gradient-to-t from-[#F7F7F7] via-[#F7F7F7]/95 to-transparent z-20 pointer-events-none">
+<button class="btn-3d pointer-events-auto w-full bg-primary-container text-white font-headline-md font-bold text-lg py-4 px-lg rounded-2xl min-h-[60px] flex items-center justify-center uppercase tracking-wider focus:outline-none focus:ring-4 focus:ring-primary-fixed active:scale-[0.99] transition-transform">
+    Continue
+  </button>
+</div>
+</main>
+<script>
+  // Selection handling and keyboard accessibility
+  const cards = document.querySelectorAll('.card-3d');
+  cards.forEach(card => {
+    card.addEventListener('click', (e) => {
+      // Prevent audio click from triggering just selection action if desired
+      cards.forEach(c => {
+        c.classList.remove('selected');
+        c.setAttribute('aria-checked', 'false');
+      });
+      card.classList.add('selected');
+      card.setAttribute('aria-checked', 'true');
+    });
+
+    card.addEventListener('keydown', (e) => {
+      if (e.key === ' ' || e.key === 'Enter') {
+        e.preventDefault();
+        card.click();
+      }
+    });
+  });
+
+  // Audio button feedback
+  const audioButtons = document.querySelectorAll('.audio-btn');
+  audioButtons.forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const icon = btn.querySelector('.material-symbols-outlined');
+      if (icon) {
+        icon.textContent = 'graphic_eq';
+        setTimeout(() => {
+          icon.textContent = 'volume_up';
+        }, 1000);
+      }
+    });
+  });
+</script>
+</body></html>

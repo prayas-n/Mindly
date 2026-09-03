@@ -46,10 +46,3 @@
    npm run build
    ```
 
-## 🌐 Deploy to Vercel
-
-1. Push this repository to GitHub (see commands below).
-2. Go to [Vercel Dashboard](https://vercel.com/new).
-3. Select **Import Git Repository** and choose this repo.
-4. Framework Preset will automatically be detected as **Vite**.
-5. Click **Deploy**!

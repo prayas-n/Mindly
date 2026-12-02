@@ -4,7 +4,7 @@ import { Header } from '../components/Header';
 import { BottomNav } from '../components/BottomNav';
 
 export const FamilyRoutineScreen = () => {
-  const { dailyActivities, addFamilyTask, editFamilyTask, deleteFamilyTask, showToast } = useMindly();
+  const { currentUser, activeSeniorId, dailyActivities, addFamilyTask, editFamilyTask, deleteFamilyTask, showToast, setScreen } = useMindly();
 
   const [openSections, setOpenSections] = useState({
     Morning: true,
@@ -71,9 +71,20 @@ export const FamilyRoutineScreen = () => {
         <div className="flex flex-col gap-sm">
           <h2 className="font-headline-lg text-headline-lg text-on-surface">Manage Routine</h2>
           <p className="font-body-lg text-body-lg text-on-surface-variant">
-            Review and update Anita's daily schedule to keep everything on track.
+            {activeSeniorId
+              ? `Review and update ${currentUser.name}'s daily schedule to keep everything on track.`
+              : 'Connect to a Senior account on the Overview tab to manage their daily routine.'}
           </p>
         </div>
+
+        {!activeSeniorId && (
+          <button
+            onClick={() => setScreen('family_overview')}
+            className="bg-primary-container text-on-primary-container font-label-bold px-6 py-3 rounded-xl tactile-button border-on-primary-fixed-variant self-start"
+          >
+            Go to Family Overview to Connect
+          </button>
+        )}
 
         {/* Routine Cards Accordion Container matching Stitch */}
         <div className="flex flex-col gap-md">

@@ -1,8 +1,8 @@
 import React from 'react';
 import { useMindly } from '../context/MindlyContext';
 
-export const Header = ({ title = "Mindly", showBack = false, onBack = null, isGame = false }) => {
-  const { streak, currentScreen, setScreen, userRole, setRole } = useMindly();
+export const Header = ({ title = "Mindly", showBack = false, onBack = null }) => {
+  const { streak, xp, setScreen, userRole } = useMindly();
 
   const handleBack = () => {
     if (onBack) {
@@ -13,16 +13,6 @@ export const Header = ({ title = "Mindly", showBack = false, onBack = null, isGa
       } else {
         setScreen('family_overview');
       }
-    }
-  };
-
-  const handleSwitchRole = () => {
-    if (userRole === 'senior') {
-      setRole('family');
-      setScreen('family_overview');
-    } else {
-      setRole('senior');
-      setScreen('journey');
     }
   };
 
@@ -41,7 +31,7 @@ export const Header = ({ title = "Mindly", showBack = false, onBack = null, isGa
           </button>
         ) : (
           <div
-            onClick={() => setScreen(userRole === 'senior' ? 'journey' : 'family_overview')}
+            onClick={() => setScreen(userRole === 'senior' ? 'home' : 'family_overview')}
             className="flex items-center gap-sm cursor-pointer hover:bg-surface-container-high rounded-full p-2 transition-all"
           >
             <span
@@ -57,17 +47,13 @@ export const Header = ({ title = "Mindly", showBack = false, onBack = null, isGa
         )}
 
         <div className="flex items-center gap-2">
-          {/* Role Switcher pill */}
-          <button
-            onClick={handleSwitchRole}
-            title={`Switch to ${userRole === 'senior' ? 'Family View' : 'Senior View'}`}
-            className="hidden sm:flex items-center gap-1 text-xs font-label-bold bg-surface-container border-2 border-outline-variant px-2.5 py-1 rounded-full text-on-surface-variant hover:bg-surface-container-high transition-colors"
-          >
-            <span className="material-symbols-outlined text-[16px]">
-              {userRole === 'senior' ? 'family_restroom' : 'face'}
+          {/* XP Pill */}
+          <div className="hidden sm:flex items-center gap-1 text-xs font-label-bold bg-primary-fixed/40 border border-primary-container/30 px-3 py-1 rounded-full text-on-primary-fixed-variant">
+            <span className="material-symbols-outlined text-[16px] text-primary" style={{ fontVariationSettings: '"FILL" 1' }}>
+              stars
             </span>
-            <span>{userRole === 'senior' ? 'Family Mode' : 'Senior Mode'}</span>
-          </button>
+            <span>{xp} XP</span>
+          </div>
 
           {/* Streak Flame Component matching Stitch */}
           <div className="flex items-center gap-xs bg-surface-container-lowest px-3 py-1 rounded-full border-2 border-tertiary-fixed-dim shadow-sm">

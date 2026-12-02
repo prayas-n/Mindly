@@ -4,6 +4,7 @@ import { BottomNav } from '../components/BottomNav';
 import { LEVELS } from '../data/levels';
 import { speechService } from '../utils/speechService';
 import { getTranslations, getSpeechLang } from '../utils/translations';
+import { MemoriesSection } from '../components/MemoriesSection';
 
 export const HomeDashboardScreen = () => {
   const {
@@ -39,8 +40,9 @@ export const HomeDashboardScreen = () => {
   const currentLevel = LEVELS.find(l => l.id === activeGameLevelId) || LEVELS[0];
   const familyRecallLevel = LEVELS.find(l => l.gameType === 'family-recall') || LEVELS[1];
 
-  const cheerText = t.cheerQuote || encouragementMessages[0]?.text || "Thinking of you, Mom! We're so proud of your streak!";
-  const cheerSender = t.sarahSender || encouragementMessages[0]?.from || "Sarah (Daughter)";
+  const cheerText = encouragementMessages[0]?.text || t.cheerQuote;
+  const cheerSender = encouragementMessages[0]?.from || t.sarahSender;
+  const cheerTime = encouragementMessages[0]?.time || t.sentThisMorning;
 
   // Stop audio on unmount
   useEffect(() => {
@@ -93,14 +95,14 @@ export const HomeDashboardScreen = () => {
 
           <div className="flex items-center gap-3">
             <div
-              aria-label={`${streak || 14} Day Streak`}
+              aria-label={`${streak} Day Streak`}
               className="flex items-center gap-1.5 px-4 py-1.5 bg-tertiary-fixed rounded-full text-on-tertiary-fixed shadow-sm border border-tertiary-container/30"
             >
               <span className="material-symbols-outlined text-[20px] leading-none icon-fill text-amber-500">
                 local_fire_department
               </span>
               <span className="font-headline-md text-[20px] font-bold leading-none">
-                {streak || 14}
+                {streak}
               </span>
             </div>
           </div>
@@ -240,7 +242,7 @@ export const HomeDashboardScreen = () => {
                 {cheerSender}
               </h2>
               <span className="font-body-md text-[15px] text-on-surface-variant">
-                {t.sentThisMorning}
+                {cheerTime}
               </span>
             </div>
           </div>
@@ -313,19 +315,16 @@ export const HomeDashboardScreen = () => {
                   className="text-[15px] font-bold text-secondary bg-secondary-fixed px-2.5 py-0.5 rounded-full"
                   id="water-fraction"
                 >
-                  {dailyHabits?.water || 3} / {dailyHabits?.maxWater || 6}
+                  {dailyHabits?.water ?? 0} / {dailyHabits?.maxWater || 5}
                 </span>
               </div>
 
               <div className="mt-3">
                 <p className="font-headline-md text-[20px] text-on-surface mb-2.5" id="water-status">
-                  {t.glassesDrunk(dailyHabits?.water || 3)}
+                  {t.glassesDrunk(dailyHabits?.water ?? 0)}
                 </p>
                 <button
-                  onClick={() => {
-                    incrementWater();
-                    showToast('Hydration recorded! 💧', 'water_drop');
-                  }}
+                  onClick={incrementWater}
                   className="w-full min-h-[54px] bg-secondary hover:bg-[#005477] text-on-secondary rounded-xl flex items-center justify-center gap-2 font-headline-md text-[18px] font-bold shadow-[0_4px_0_#004666] active:translate-y-1 active:shadow-none transition-all cursor-pointer"
                   id="add-water-btn"
                   type="button"
@@ -364,13 +363,7 @@ export const HomeDashboardScreen = () => {
                   {dailyHabits?.sunlight ? `20 mins ${t.habitDone}` : 'Ready for fresh air'}
                 </p>
                 <button
-                  onClick={() => {
-                    toggleSunlight();
-                    showToast(
-                      dailyHabits?.sunlight ? 'Walk reset' : 'Sunlight walk completed! ☀️',
-                      'wb_sunny'
-                    );
-                  }}
+                  onClick={toggleSunlight}
                   className={`w-full min-h-[54px] rounded-xl flex items-center justify-center gap-2 font-headline-md text-[18px] font-bold active:translate-y-1 active:shadow-none transition-all cursor-pointer ${
                     dailyHabits?.sunlight
                       ? 'bg-surface-container-highest text-on-surface shadow-[0_4px_0_#becbb1]'
@@ -386,6 +379,9 @@ export const HomeDashboardScreen = () => {
             </div>
           </div>
         </div>
+
+        {/* CARD 3: Family-Shared Memories */}
+        <MemoriesSection canUpload={false} />
 
       </main>
 

@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { useMindly } from '../../context/MindlyContext';
 import { LevelCompleteModal } from '../../components/LevelCompleteModal';
 import { LEVELS } from '../../data/levels';
@@ -13,6 +13,8 @@ export const WordPuzzleGame = ({ levelId }) => {
   const [foundWords, setFoundWords] = useState([]);
   const [showModal, setShowModal] = useState(false);
   const [hintedLetter, setHintedLetter] = useState(null);
+  const startTimeRef = useRef(Date.now());
+  const [hintsUsed, setHintsUsed] = useState(0);
 
   useEffect(() => {
     const cfg = currentLevel.config;
@@ -22,6 +24,8 @@ export const WordPuzzleGame = ({ levelId }) => {
     setFoundWords([]);
     setShowModal(false);
     setHintedLetter(null);
+    setHintsUsed(0);
+    startTimeRef.current = Date.now();
   }, [levelId]);
 
   const handleLetterClick = (r, c) => {
@@ -51,8 +55,16 @@ export const WordPuzzleGame = ({ levelId }) => {
       showToast(`Found: ${matchedWordObj.word}! 🎉`, 'check_circle');
 
       if (nextFound.length === targetWords.length) {
+        const accuracy = Math.max(50, 100 - hintsUsed * 10);
+        const completionTimeSeconds = Math.max(1, Math.round((Date.now() - startTimeRef.current) / 1000));
         setTimeout(() => {
-          completeCurrentLevel();
+          completeCurrentLevel({
+            levelId,
+            gameType: 'word-puzzle',
+            score: accuracy,
+            accuracy,
+            completionTimeSeconds
+          });
           setShowModal(true);
         }, 600);
       }
@@ -72,8 +84,16 @@ export const WordPuzzleGame = ({ levelId }) => {
         showToast(`Found: ${wordObj.word}! 🎉`, 'check_circle');
 
         if (nextFound.length === targetWords.length) {
+          const accuracy = Math.max(50, 100 - hintsUsed * 10);
+          const completionTimeSeconds = Math.max(1, Math.round((Date.now() - startTimeRef.current) / 1000));
           setTimeout(() => {
-            completeCurrentLevel();
+            completeCurrentLevel({
+              levelId,
+              gameType: 'word-puzzle',
+              score: accuracy,
+              accuracy,
+              completionTimeSeconds
+            });
             setShowModal(true);
           }, 600);
         }
@@ -86,6 +106,7 @@ export const WordPuzzleGame = ({ levelId }) => {
     if (unfound && unfound.coords && unfound.coords[0]) {
       const [r, c] = unfound.coords[0];
       setHintedLetter([r, c]);
+      setHintsUsed(prev => prev + 1);
       showToast(`Hint: Look for "${unfound.word[0]}" at row ${r + 1}, column ${c + 1}`, 'lightbulb');
       setTimeout(() => setHintedLetter(null), 3000);
     }

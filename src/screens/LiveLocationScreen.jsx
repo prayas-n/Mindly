@@ -94,7 +94,7 @@ export const LiveLocationScreen = () => {
               </div>
               <div>
                 <p className="font-label-bold text-sm">Connecting audio call...</p>
-                <p className="text-xs text-white/80">{seniorName}'s Phone (+1 555-0192)</p>
+                <p className="text-xs text-white/80">{seniorName}'s Phone ({currentUser?.phone || 'Not set'})</p>
               </div>
             </div>
             <button
@@ -334,7 +334,7 @@ export const LiveLocationScreen = () => {
                   <ul className="text-xs space-y-1">
                     <li className="flex items-center gap-1.5 text-primary">
                       <span className="material-symbols-outlined text-sm">check_circle</span>
-                      Home (42 Elm Street)
+                      Home ({currentUser?.address || 'Address not set'})
                     </li>
                     <li className="flex items-center gap-1.5 text-primary">
                       <span className="material-symbols-outlined text-sm">check_circle</span>

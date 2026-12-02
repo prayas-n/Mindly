@@ -11,6 +11,8 @@ export const HoneycombGame = ({ levelId }) => {
   const [selectedIndices, setSelectedIndices] = useState([]);
   const [timeLeft, setTimeLeft] = useState(100);
   const [showModal, setShowModal] = useState(false);
+  const [retries, setRetries] = useState(0);
+  const startTimeRef = useRef(Date.now());
   const timerRef = useRef(null);
 
   const rows = currentLevel.config.rows || [2, 3];
@@ -56,11 +58,20 @@ export const HoneycombGame = ({ levelId }) => {
     if (nextSelected.length === targetPattern.length) {
       const isCorrect = targetPattern.every(idx => nextSelected.includes(idx));
       if (isCorrect) {
+        const accuracy = Math.max(50, 100 - retries * 15);
+        const completionTimeSeconds = Math.max(1, Math.round((Date.now() - startTimeRef.current) / 1000));
         setTimeout(() => {
-          completeCurrentLevel();
+          completeCurrentLevel({
+            levelId,
+            gameType: 'honeycomb',
+            score: accuracy,
+            accuracy,
+            completionTimeSeconds
+          });
           setShowModal(true);
         }, 500);
       } else {
+        setRetries(prev => prev + 1);
         showToast("Almost! Let's try again.", 'replay');
         setTimeout(() => {
           setSelectedIndices([]);

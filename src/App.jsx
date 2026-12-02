@@ -17,9 +17,24 @@ import { Toast } from './components/Toast';
 import { LEVELS } from './data/levels';
 
 export const App = () => {
-  const { currentScreen, activeGameLevelId } = useMindly();
+  const { currentScreen, activeGameLevelId, authLoading, session } = useMindly();
+
+  if (authLoading) {
+    return (
+      <div className="app-container min-h-screen bg-surface flex flex-col items-center justify-center gap-3">
+        <span className="material-symbols-outlined text-primary text-5xl animate-pulse" style={{ fontVariationSettings: '"FILL" 1' }}>
+          park
+        </span>
+        <p className="font-headline-md text-primary font-bold">Loading Mindly...</p>
+      </div>
+    );
+  }
 
   const renderScreen = () => {
+    if (!session) {
+      return <WelcomeScreen />;
+    }
+
     switch (currentScreen) {
       case 'welcome':
         return <WelcomeScreen />;

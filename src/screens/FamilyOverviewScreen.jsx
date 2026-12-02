@@ -3,10 +3,40 @@ import { useMindly } from '../context/MindlyContext';
 import { Header } from '../components/Header';
 import { BottomNav } from '../components/BottomNav';
 import { EncouragementModal } from '../components/EncouragementModal';
+import { MemoriesSection } from '../components/MemoriesSection';
 
 export const FamilyOverviewScreen = () => {
-  const { currentUser, dailyActivities, recentActivities, completedLevels, setScreen } = useMindly();
+  const {
+    currentUser,
+    activeSeniorId,
+    dailyActivities,
+    recentActivities,
+    completedLevels,
+    gameProgress,
+    encouragementMessages,
+    xp,
+    streak,
+    connectToSenior,
+    showToast,
+    setScreen
+  } = useMindly();
   const [isEncouragementOpen, setIsEncouragementOpen] = useState(false);
+  const [inviteCode, setInviteCode] = useState('');
+  const [connecting, setConnecting] = useState(false);
+
+  const handleConnect = async (e) => {
+    e.preventDefault();
+    if (!inviteCode.trim()) return;
+    setConnecting(true);
+    try {
+      await connectToSenior(inviteCode);
+      setInviteCode('');
+    } catch (err) {
+      showToast(err.message || 'Invalid invitation code', 'error');
+    } finally {
+      setConnecting(false);
+    }
+  };
 
   const totalCount = dailyActivities.length;
   const completedCount = dailyActivities.filter(a => a.completed).length;
@@ -16,9 +46,15 @@ export const FamilyOverviewScreen = () => {
   const circumference = 2 * Math.PI * radius;
   const dashOffset = totalCount > 0 ? circumference - (completedCount / totalCount) * circumference : circumference;
 
-  // Dynamic memory & attention scores reflecting game completions
-  const memoryScore = Math.min(95, 75 + completedLevels.length * 3);
-  const attentionScore = Math.min(90, 70 + completedLevels.length * 2);
+  // Real memory & attention scores computed from game_progress accuracy
+  const memoryGames = gameProgress.filter(g => g.completed && (g.game_type === 'memory-match' || g.game_type === 'family-recall'));
+  const attentionGames = gameProgress.filter(g => g.completed && (g.game_type === 'word-puzzle' || g.game_type === 'honeycomb'));
+  const memoryScore = memoryGames.length > 0
+    ? Math.round(memoryGames.reduce((sum, g) => sum + Number(g.accuracy || 0), 0) / memoryGames.length)
+    : 0;
+  const attentionScore = attentionGames.length > 0
+    ? Math.round(attentionGames.reduce((sum, g) => sum + Number(g.accuracy || 0), 0) / attentionGames.length)
+    : 0;
 
   return (
     <div className="font-body-md text-on-surface pb-32 min-h-screen bg-background">
@@ -31,18 +67,61 @@ export const FamilyOverviewScreen = () => {
             <div>
               <h2 className="font-display text-display text-on-surface">Family Overview</h2>
               <p className="font-body-lg text-body-lg text-on-surface-variant">
-                Here is how Anita is doing today.
+                {activeSeniorId
+                  ? `Here is how ${currentUser.name} is doing today. (${xp} XP • Level ${completedLevels.length}/20 • ${streak}d streak)`
+                  : 'Connect to a Senior account to view progress and manage routines.'}
               </p>
             </div>
-            <button
-              onClick={() => setScreen('family_routine')}
-              className="hidden sm:flex items-center gap-1 bg-surface-container-high text-on-surface font-label-bold text-sm px-4 py-2 rounded-xl border border-outline-variant hover:bg-surface-variant"
-            >
-              <span className="material-symbols-outlined text-[18px]">edit_calendar</span>
-              Manage Routine
-            </button>
+            {activeSeniorId && (
+              <button
+                onClick={() => setScreen('family_routine')}
+                className="hidden sm:flex items-center gap-1 bg-surface-container-high text-on-surface font-label-bold text-sm px-4 py-2 rounded-xl border border-outline-variant hover:bg-surface-variant"
+              >
+                <span className="material-symbols-outlined text-[18px]">edit_calendar</span>
+                Manage Routine
+              </button>
+            )}
           </div>
         </section>
+
+        {/* Connect to Senior Card (shown when not yet linked) */}
+        {!activeSeniorId && (
+          <form
+            onSubmit={handleConnect}
+            className="card-elevated rounded-2xl p-6 flex flex-col gap-4 shadow-sm border-2 border-secondary-container"
+          >
+            <div className="flex items-center gap-3">
+              <div className="w-12 h-12 rounded-full bg-secondary-fixed text-on-secondary-fixed flex items-center justify-center">
+                <span className="material-symbols-outlined text-2xl">link</span>
+              </div>
+              <div>
+                <h3 className="font-headline-md text-headline-md text-on-surface">
+                  Connect to Senior Account
+                </h3>
+                <p className="text-sm text-on-surface-variant">
+                  Ask your senior family member for the 6-character invitation code on their Profile screen.
+                </p>
+              </div>
+            </div>
+            <div className="flex flex-col sm:flex-row gap-3">
+              <input
+                type="text"
+                required
+                placeholder="Enter 6-character code (e.g. A7K9P2)"
+                value={inviteCode}
+                onChange={(e) => setInviteCode(e.target.value.toUpperCase())}
+                className="flex-1 bg-surface-container-low border-2 border-surface-variant rounded-xl px-4 py-3 text-sm font-bold uppercase tracking-widest"
+              />
+              <button
+                type="submit"
+                disabled={connecting}
+                className="bg-primary-container text-on-primary-container font-label-bold px-6 py-3 rounded-xl tactile-button border-on-primary-fixed-variant"
+              >
+                {connecting ? 'Connecting...' : 'Connect Account'}
+              </button>
+            </div>
+          </form>
+        )}
 
         {/* Progress Overview Bento Grid matching Stitch */}
         <section className="grid grid-cols-1 md:grid-cols-2 gap-md">
@@ -201,13 +280,41 @@ export const FamilyOverviewScreen = () => {
           </div>
         </section>
 
+        {/* Family-Shared Memories (Upload & Gallery) */}
+        {activeSeniorId && <MemoriesSection canUpload={true} />}
+
+        {/* Encouragement History */}
+        {activeSeniorId && encouragementMessages.length > 0 && (
+          <section className="flex flex-col gap-sm">
+            <h3 className="font-headline-md text-headline-md text-on-surface">
+              Recent Encouragements
+            </h3>
+            <div className="card-elevated rounded-xl p-4 space-y-2 shadow-sm">
+              {encouragementMessages.slice(0, 3).map((msg) => (
+                <div key={msg.id} className="bg-surface-container-low rounded-lg p-3 flex justify-between items-start gap-2">
+                  <div>
+                    <p className="font-body-md text-sm text-on-surface font-semibold">"{msg.text}"</p>
+                    <span className="text-xs text-on-surface-variant">From {msg.from}</span>
+                  </div>
+                  <span className="text-xs text-on-surface-variant whitespace-nowrap">{msg.time}</span>
+                </div>
+              ))}
+            </div>
+          </section>
+        )}
+
         {/* Recent Activity Feed matching Stitch */}
         <section className="flex flex-col gap-md">
           <h3 className="font-headline-md text-headline-md text-on-surface">
             Recent Senior Activity
           </h3>
           <div className="card-elevated rounded-xl flex flex-col overflow-hidden shadow-sm">
-            {recentActivities.map((act, i) => (
+            {recentActivities.length === 0 ? (
+              <div className="p-6 text-center text-sm text-on-surface-variant">
+                No completed activities or games recorded yet.
+              </div>
+            ) : (
+              recentActivities.map((act, i) => (
               <div
                 key={act.id || i}
                 className="p-md border-b-2 border-surface-variant flex items-start gap-md hover:bg-surface-container transition-colors last:border-b-0"
@@ -237,7 +344,8 @@ export const FamilyOverviewScreen = () => {
                   </p>
                 </div>
               </div>
-            ))}
+              ))
+            )}
           </div>
         </section>
       </main>

@@ -54,7 +54,7 @@ export const JourneyScreen = () => {
   };
 
   const getLocalizedLevelTitle = (level) => {
-    if (level.gameType === 'family-recall') return t.familyRecallTitle || level.title;
+    if (level.gameType === 'family-recall') return t.familySpotlightTitle || level.title;
     return level.title;
   };
 
@@ -74,12 +74,12 @@ export const JourneyScreen = () => {
               <div className="flex-grow">
                 <div className="flex justify-between items-baseline">
                   <span className="font-label-bold text-xs uppercase tracking-wider text-primary">
-                    {t.messageFrom(t.sarahSender || latestEncouragement.from)}
+                    {t.messageFrom(latestEncouragement.from)}
                   </span>
                   <span className="text-xs text-on-surface-variant">{latestEncouragement.time}</span>
                 </div>
                 <p className="font-body-md text-sm text-on-surface font-bold mt-0.5">
-                  "{t.cheerQuote || latestEncouragement.text}"
+                  "{latestEncouragement.text}"
                 </p>
               </div>
             </div>

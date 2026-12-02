@@ -10,7 +10,7 @@ const PRESET_MESSAGES = [
 ];
 
 export const EncouragementModal = ({ isOpen, onClose }) => {
-  const { sendEncouragement } = useMindly();
+  const { sendEncouragement, currentUser } = useMindly();
   const [selectedPreset, setSelectedPreset] = useState(PRESET_MESSAGES[0]);
   const [customText, setCustomText] = useState('');
 
@@ -44,7 +44,7 @@ export const EncouragementModal = ({ isOpen, onClose }) => {
         </div>
 
         <p className="font-body-md text-sm text-on-surface-variant">
-          Choose a heartfelt message to inspire Anita today:
+          Choose a heartfelt message to inspire {currentUser?.name || 'your loved one'} today:
         </p>
 
         {/* Preset list */}

@@ -2,15 +2,60 @@ import React, { useState } from 'react';
 import { useMindly } from '../context/MindlyContext';
 
 export const WelcomeScreen = () => {
-  const { setRole, setScreen } = useMindly();
+  const { signIn, signUp, isSupabaseConfigured, showToast } = useMindly();
   const [selectedRole, setSelectedRole] = useState('senior'); // 'senior' | 'family'
+  const [authMode, setAuthMode] = useState(null); // null | 'login' | 'signup'
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
+  const [name, setName] = useState('');
+  const [age, setAge] = useState('');
+  const [submitting, setSubmitting] = useState(false);
+  const [errorMsg, setErrorMsg] = useState('');
 
-  const handleContinue = () => {
-    setRole(selectedRole);
-    if (selectedRole === 'senior') {
-      setScreen('language');
-    } else {
-      setScreen('family_overview');
+  const handleOpenAuth = (mode) => {
+    setErrorMsg('');
+    setAuthMode(mode);
+  };
+
+  const handleAuthSubmit = async (e) => {
+    e.preventDefault();
+    setErrorMsg('');
+
+    if (!isSupabaseConfigured) {
+      setErrorMsg('Supabase is not configured. Add VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY to your .env file.');
+      return;
+    }
+
+    setSubmitting(true);
+    try {
+      if (authMode === 'login') {
+        await signIn({ email, password });
+        showToast('Welcome back!', 'check_circle');
+      } else {
+        if (!name.trim()) {
+          setErrorMsg('Please enter your name.');
+          setSubmitting(false);
+          return;
+        }
+        const res = await signUp({
+          email,
+          password,
+          name,
+          age,
+          role: selectedRole,
+          preferredLanguage: 'English'
+        });
+        if (res?.user && !res?.session) {
+          showToast('Account created! Please check your email to confirm, then log in.', 'mark_email_read', 6000);
+          setAuthMode('login');
+        } else {
+          showToast('Account created!', 'check_circle');
+        }
+      }
+    } catch (err) {
+      setErrorMsg(err.message || 'Authentication failed. Please try again.');
+    } finally {
+      setSubmitting(false);
     }
   };
 
@@ -49,10 +94,20 @@ export const WelcomeScreen = () => {
           </p>
         </div>
 
+        {!isSupabaseConfigured && (
+          <div className="w-full bg-error-container border-2 border-error/40 text-on-error-container rounded-2xl p-4 text-sm font-body-md">
+            <p className="font-bold mb-1">Supabase Configuration Required</p>
+            <p className="text-xs">
+              Create a <code>.env</code> file with <code>VITE_SUPABASE_URL</code> and <code>VITE_SUPABASE_ANON_KEY</code> (see <code>.env.example</code>) and run <code>supabase/schema.sql</code> in your Supabase SQL Editor.
+            </p>
+          </div>
+        )}
+
         {/* Role Selection */}
         <div className="w-full flex flex-col gap-md">
           {/* Senior Option */}
           <button
+            type="button"
             onClick={() => setSelectedRole('senior')}
             className={`w-full card-depth rounded-xl p-md flex items-center gap-md transition-all group relative overflow-hidden text-left ${
               selectedRole === 'senior'
@@ -86,6 +141,7 @@ export const WelcomeScreen = () => {
 
           {/* Family Option */}
           <button
+            type="button"
             onClick={() => setSelectedRole('family')}
             className={`w-full card-depth rounded-xl p-md flex items-center gap-md transition-all group relative overflow-hidden text-left ${
               selectedRole === 'family'
@@ -118,21 +174,127 @@ export const WelcomeScreen = () => {
           </button>
         </div>
 
-        {/* Action Buttons */}
-        <div className="w-full flex flex-col gap-sm mt-2">
-          <button
-            onClick={handleContinue}
-            className="w-full bg-primary-container text-on-primary-container font-label-bold text-label-bold rounded-lg py-md px-margin tactile-button border-on-primary-fixed-variant border-b-[4px] hover:bg-primary hover:text-on-primary min-h-[64px] flex items-center justify-center"
+        {/* Auth Form or Action Buttons */}
+        {authMode ? (
+          <form
+            onSubmit={handleAuthSubmit}
+            className="w-full bg-surface-container-lowest border-2 border-outline-variant rounded-2xl p-5 shadow-md flex flex-col gap-3.5 animate-fade-in"
           >
-            Log in
-          </button>
-          <button
-            onClick={handleContinue}
-            className="w-full bg-surface-container-highest text-on-surface font-label-bold text-label-bold rounded-lg py-md px-margin tactile-button border-outline border-b-[4px] hover:bg-surface-dim min-h-[64px] flex items-center justify-center"
-          >
-            Create an account
-          </button>
-        </div>
+            <div className="flex items-center justify-between">
+              <h3 className="font-headline-md text-headline-md text-on-surface">
+                {authMode === 'login' ? 'Log in' : `Create ${selectedRole === 'senior' ? 'Senior' : 'Family'} Account`}
+              </h3>
+              <button
+                type="button"
+                onClick={() => setAuthMode(null)}
+                className="p-1 rounded-full text-on-surface-variant hover:bg-surface-container-high"
+                aria-label="Close form"
+              >
+                <span className="material-symbols-outlined">close</span>
+              </button>
+            </div>
+
+            {errorMsg && (
+              <div className="bg-error-container text-on-error-container text-xs font-bold p-3 rounded-xl">
+                {errorMsg}
+              </div>
+            )}
+
+            {authMode === 'signup' && (
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <div className="sm:col-span-2">
+                  <label className="text-xs font-label-bold uppercase tracking-wider text-on-surface-variant block mb-1">
+                    Full Name
+                  </label>
+                  <input
+                    type="text"
+                    required
+                    placeholder="e.g. Anita Sharma"
+                    value={name}
+                    onChange={(e) => setName(e.target.value)}
+                    className="w-full bg-surface-container-low border-2 border-surface-variant rounded-xl px-4 py-2.5 text-sm text-on-surface focus:outline-none focus:border-primary"
+                  />
+                </div>
+                <div>
+                  <label className="text-xs font-label-bold uppercase tracking-wider text-on-surface-variant block mb-1">
+                    Age
+                  </label>
+                  <input
+                    type="number"
+                    min="1"
+                    max="120"
+                    placeholder="68"
+                    value={age}
+                    onChange={(e) => setAge(e.target.value)}
+                    className="w-full bg-surface-container-low border-2 border-surface-variant rounded-xl px-4 py-2.5 text-sm text-on-surface focus:outline-none focus:border-primary"
+                  />
+                </div>
+              </div>
+            )}
+
+            <div>
+              <label className="text-xs font-label-bold uppercase tracking-wider text-on-surface-variant block mb-1">
+                Email
+              </label>
+              <input
+                type="email"
+                required
+                placeholder="you@example.com"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                className="w-full bg-surface-container-low border-2 border-surface-variant rounded-xl px-4 py-2.5 text-sm text-on-surface focus:outline-none focus:border-primary"
+              />
+            </div>
+
+            <div>
+              <label className="text-xs font-label-bold uppercase tracking-wider text-on-surface-variant block mb-1">
+                Password
+              </label>
+              <input
+                type="password"
+                required
+                minLength={6}
+                placeholder="At least 6 characters"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                className="w-full bg-surface-container-low border-2 border-surface-variant rounded-xl px-4 py-2.5 text-sm text-on-surface focus:outline-none focus:border-primary"
+              />
+            </div>
+
+            <button
+              type="submit"
+              disabled={submitting}
+              className="w-full bg-primary-container text-on-primary-container font-label-bold text-label-bold rounded-lg py-3.5 px-margin tactile-button border-on-primary-fixed-variant border-b-[4px] hover:bg-primary hover:text-on-primary min-h-[56px] flex items-center justify-center disabled:opacity-60"
+            >
+              {submitting ? 'Please wait...' : authMode === 'login' ? 'Log in' : 'Create an account'}
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setAuthMode(authMode === 'login' ? 'signup' : 'login')}
+              className="text-xs font-label-bold text-secondary hover:underline text-center"
+            >
+              {authMode === 'login' ? "Don't have an account? Create one" : 'Already have an account? Log in'}
+            </button>
+          </form>
+        ) : (
+          <div className="w-full flex flex-col gap-sm mt-2">
+            <button
+              type="button"
+              onClick={() => handleOpenAuth('login')}
+              className="w-full bg-primary-container text-on-primary-container font-label-bold text-label-bold rounded-lg py-md px-margin tactile-button border-on-primary-fixed-variant border-b-[4px] hover:bg-primary hover:text-on-primary min-h-[64px] flex items-center justify-center"
+            >
+              Log in
+            </button>
+            <button
+              type="button"
+              onClick={() => handleOpenAuth('signup')}
+              className="w-full bg-surface-container-highest text-on-surface font-label-bold text-label-bold rounded-lg py-md px-margin tactile-button border-outline border-b-[4px] hover:bg-surface-dim min-h-[64px] flex items-center justify-center"
+            >
+              Create an account
+            </button>
+          </div>
+        )}
       </main>
     </div>
   );

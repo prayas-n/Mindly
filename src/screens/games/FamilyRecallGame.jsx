@@ -1,39 +1,63 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useMemo, useRef } from 'react';
 import { useMindly } from '../../context/MindlyContext';
 import { LevelCompleteModal } from '../../components/LevelCompleteModal';
 import { LEVELS } from '../../data/levels';
 import { speechService } from '../../utils/speechService';
-import { getTranslations, getSpeechLang, localizeQuestion } from '../../utils/translations';
+import { getTranslations, localizeQuestion } from '../../utils/translations';
 import confetti from 'canvas-confetti';
 
+const RecallState = ({ setScreen, icon, title, message }) => (
+  <div className="bg-[#f9f9f6] text-[#2b2b2b] font-body-md min-h-screen flex items-center justify-center p-6">
+    <div className="max-w-md w-full bg-white rounded-3xl border-2 border-[#e5e5e0] shadow-md p-7 text-center">
+      <div className="w-14 h-14 mx-auto mb-4 rounded-full bg-green-100 text-[#46a302] flex items-center justify-center">
+        <span className="material-symbols-outlined text-3xl">{icon}</span>
+      </div>
+      <h1 className="font-display font-extrabold text-2xl mb-2">{title}</h1>
+      <p className="text-[#6b7280] leading-relaxed mb-6">{message}</p>
+      <button onClick={() => setScreen('journey')} className="tactile-btn tactile-btn-primary w-full bg-[#58cc02] border-2 border-[#46a302] text-white font-display font-extrabold py-3 rounded-2xl cursor-pointer">Back to activities</button>
+    </div>
+  </div>
+);
+
 export const FamilyRecallGame = ({ levelId }) => {
-  const { setScreen, completeCurrentLevel, startLevel, streak, selectedLanguage } = useMindly();
+  const { setScreen, completeCurrentLevel, startLevel, streak, selectedLanguage, memories, memoriesLoading, memoriesError } = useMindly();
   const currentLevel = LEVELS.find(l => l.id === levelId) || LEVELS[0];
 
   const t = getTranslations(selectedLanguage);
-  const speechLang = getSpeechLang(selectedLanguage);
 
-  const rawQuestions = currentLevel.config.questions || [
-    {
-      id: 'q-sarah',
-      correctOptionId: 'opt-sarah-1',
-      personName: 'Sarah Miller',
-      relationship: 'Daughter',
-      location: 'Lives in Chicago, IL',
-      clue: 'She visits every Sunday, loves making ginger tea with you, and sent you a voice note this morning.',
-      voicePhrase: "Hi Mom, it's Sarah! I'm so proud of you and love you so much!",
-      photoUrl: 'https://lh3.googleusercontent.com/aida-public/AB6AXuDvVyTfZz-PXXZOGcXYINs6DudsKOO2yEyezppsDuKziOWixaT94kTb2k3S-oguEyQ5u4OPwoJgB2two9DVcWSY9eX2mIxCLx-dOtd1IDm60G0zD9C90HcoyqyeVIUbyWpPuDIe-d6qMUIO9BwcFfZUbq0QK06UlBxBhtKPQumvCPUOszn1q7fQQNtfFYUx7nJ0id0EDE-Syl9b1Db9LpoHDgbbRv-9PQgS2Tc-YFdvkHYvRUBQpJRA',
-      options: [
-        { id: 'opt-sarah-1', letter: 'A', relation: 'Daughter', name: 'Sarah Miller' },
-        { id: 'opt-sarah-2', letter: 'B', relation: 'Granddaughter', name: 'Priya Patel' },
-        { id: 'opt-sarah-3', letter: 'C', relation: 'Sister', name: 'Meera Sharma' },
-        { id: 'opt-sarah-4', letter: 'D', relation: 'Friend / Neighbor', name: 'Anita Roy' }
-      ]
-    }
-  ];
+  // These are the only people this game can use: actual, private Family Recall
+  // cards for the active senior. Sorting establishes a stable five-card set.
+  const selectedRecallCards = useMemo(() => memories
+    .filter(memory => memory.is_recall_card && memory.person_name && memory.relationship && memory.signedUrl)
+    .sort((a, b) => `${a.upload_date || ''}-${a.id}`.localeCompare(`${b.upload_date || ''}-${b.id}`))
+    .slice(0, 5), [memories]);
 
-  // Localize each question for the selected language
-  const questions = rawQuestions.map(q => localizeQuestion(q, selectedLanguage));
+  // Rotate the same selected people by level; no placeholders or newly uploaded
+  // sixth-plus cards are introduced into any round.
+  const questions = useMemo(() => {
+    if (!selectedRecallCards.length) return [];
+    const offset = (Math.max(levelId, 1) - 1) % selectedRecallCards.length;
+    const roundCards = [...selectedRecallCards.slice(offset), ...selectedRecallCards.slice(0, offset)];
+    return roundCards.map(card => {
+      const options = [card, ...roundCards.filter(person => person.id !== card.id)].map((person, optionIndex) => ({
+        id: `recall-${card.id}-${person.id}`,
+        letter: String.fromCharCode(65 + optionIndex),
+        relation: person.relationship,
+        name: person.person_name
+      }));
+      return localizeQuestion({
+        id: `uploaded-${card.id}`,
+        correctOptionId: `recall-${card.id}-${card.id}`,
+        personName: card.person_name,
+        relationship: card.relationship,
+        location: `${card.relationship} of your family`,
+        clue: `This is ${card.person_name}, your ${card.relationship}. Take your time and listen to their greeting.`,
+        photoUrl: card.signedUrl,
+        audioUrl: card.audioSignedUrl,
+        options
+      }, selectedLanguage);
+    });
+  }, [levelId, selectedLanguage, selectedRecallCards]);
 
   const [currentQIndex, setCurrentQIndex] = useState(0);
   const [selectedOptionId, setSelectedOptionId] = useState(null);
@@ -41,14 +65,19 @@ export const FamilyRecallGame = ({ levelId }) => {
   const [showClueModal, setShowClueModal] = useState(false);
   const [isPlayingAudio, setIsPlayingAudio] = useState(false);
   const [showCompleteModal, setShowCompleteModal] = useState(false);
+  const [wrongChecks, setWrongChecks] = useState(0);
+  const [totalChecks, setTotalChecks] = useState(0);
+  const startTimeRef = useRef(Date.now());
+  const audioRef = useRef(null);
 
   const currentQ = questions[currentQIndex] || questions[0];
   const totalQuestions = questions.length;
-  const progressPercent = Math.round(((currentQIndex + 1) / totalQuestions) * 100);
+  const progressPercent = totalQuestions ? Math.round(((currentQIndex + 1) / totalQuestions) * 100) : 0;
 
   // Stop audio on unmount or question change
   useEffect(() => {
     speechService.stop();
+    audioRef.current?.pause();
     return () => {
       speechService.stop();
     };
@@ -57,6 +86,7 @@ export const FamilyRecallGame = ({ levelId }) => {
   // Reset question interaction state on index change
   useEffect(() => {
     speechService.stop();
+    audioRef.current?.pause();
     setSelectedOptionId(null);
     setAnsweredState(null);
     setShowClueModal(false);
@@ -67,22 +97,21 @@ export const FamilyRecallGame = ({ levelId }) => {
   const handlePlayVoice = () => {
     if (isPlayingAudio) {
       speechService.stop();
+      audioRef.current?.pause();
       setIsPlayingAudio(false);
       return;
     }
 
+    if (currentQ.audioUrl) {
+      const audio = audioRef.current;
+      if (!audio) return;
+      audio.currentTime = 0;
+      audio.play().then(() => setIsPlayingAudio(true)).catch(() => setIsPlayingAudio(false));
+      return;
+    }
+
     setIsPlayingAudio(true);
-    speechService.speak(currentQ.voicePhrase, {
-      lang: speechLang,
-      pitch: 1.08,
-      rate: 0.94,
-      onStart: () => setIsPlayingAudio(true),
-      onEnd: () => setIsPlayingAudio(false),
-      onError: () => {
-        playTone(440, 0.3);
-        setIsPlayingAudio(false);
-      }
-    });
+    setIsPlayingAudio(false);
   };
 
   const playTone = (freq, duration) => {
@@ -111,6 +140,7 @@ export const FamilyRecallGame = ({ levelId }) => {
 
   const handleCheckAnswer = () => {
     if (!selectedOptionId) return;
+    setTotalChecks(prev => prev + 1);
 
     if (selectedOptionId === currentQ.correctOptionId) {
       // Correct!
@@ -125,6 +155,7 @@ export const FamilyRecallGame = ({ levelId }) => {
       } catch (e) {}
     } else {
       // Incorrect
+      setWrongChecks(prev => prev + 1);
       setAnsweredState('incorrect');
       playTone(293.66, 0.3);
     }
@@ -135,7 +166,16 @@ export const FamilyRecallGame = ({ levelId }) => {
     if (currentQIndex + 1 < totalQuestions) {
       setCurrentQIndex(prev => prev + 1);
     } else {
-      completeCurrentLevel();
+      const checks = Math.max(totalChecks, 1);
+      const accuracy = Math.max(0, Math.min(100, Math.round(((checks - wrongChecks) / checks) * 100)));
+      const completionTimeSeconds = Math.max(1, Math.round((Date.now() - startTimeRef.current) / 1000));
+      completeCurrentLevel({
+        levelId,
+        gameType: 'family-recall',
+        score: accuracy,
+        accuracy,
+        completionTimeSeconds
+      });
       setShowCompleteModal(true);
     }
   };
@@ -159,6 +199,18 @@ export const FamilyRecallGame = ({ levelId }) => {
     setSelectedOptionId(null);
     setAnsweredState(null);
   };
+
+  if (memoriesLoading) {
+    return <RecallState setScreen={setScreen} icon="hourglass_top" title="Loading family photos" message="Please wait while we securely load your family’s recall cards." />;
+  }
+
+  if (memoriesError) {
+    return <RecallState setScreen={setScreen} icon="error" title="Family Recall could not load" message={memoriesError} />;
+  }
+
+  if (!questions.length) {
+    return <RecallState setScreen={setScreen} icon="photo_library" title="No family recall cards yet" message="Ask a linked family member to add a family photo and voice message. Only real family cards will appear here." />;
+  }
 
   return (
     <div className="bg-[#f9f9f6] text-[#2b2b2b] font-body-md antialiased min-h-screen flex flex-col justify-between select-none">
@@ -199,7 +251,7 @@ export const FamilyRecallGame = ({ levelId }) => {
             <span className="material-symbols-outlined text-xl text-amber-500 icon-fill">
               local_fire_department
             </span>
-            <span>{streak || 14}</span>
+            <span>{streak}</span>
           </div>
         </div>
       </header>
@@ -215,28 +267,25 @@ export const FamilyRecallGame = ({ levelId }) => {
             {/* Family Member Photo Card */}
             <div className="relative bg-white rounded-3xl p-4 sm:p-5 border-2 border-[#e5e5e0] tactile-card w-full max-w-[360px] sm:max-w-[400px] shadow-md">
               <div className="relative aspect-square w-full rounded-2xl overflow-hidden bg-gray-100 border border-gray-200 shadow-inner">
+                {currentQ.audioUrl && <audio ref={audioRef} src={currentQ.audioUrl} onEnded={() => setIsPlayingAudio(false)} onPause={() => setIsPlayingAudio(false)} />}
                 <img
                   src={currentQ.photoUrl}
                   alt="Family member portrait"
                   className="w-full h-full object-cover"
-                  onError={(e) => {
-                    e.target.src = 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=600&auto=format&fit=crop&q=80';
-                  }}
                 />
                 
-                {/* Audio Pronunciation / Voice Hint Button */}
-                <button
-                  onClick={handlePlayVoice}
-                  className={`absolute bottom-3 right-3 bg-white/95 backdrop-blur-sm hover:bg-white text-[#2b2b2b] px-4 py-2 rounded-full text-sm font-bold border border-gray-200 shadow-lg flex items-center gap-2 transition-all active:scale-95 cursor-pointer ${
-                    isPlayingAudio ? 'ring-2 ring-[#1cb0f6] bg-blue-50 text-[#1cb0f6]' : ''
-                  }`}
-                  title="Listen to this person's voice"
-                >
-                  <span className={`material-symbols-outlined text-lg ${isPlayingAudio ? 'text-[#1cb0f6] animate-pulse' : 'text-[#1cb0f6]'}`}>
-                    volume_up
-                  </span>
-                  <span>{isPlayingAudio ? t.listening : t.listenVoice}</span>
-                </button>
+                {currentQ.audioUrl ? (
+                  <button
+                    onClick={handlePlayVoice}
+                    className={`absolute bottom-3 right-3 bg-white/95 backdrop-blur-sm hover:bg-white text-[#2b2b2b] px-4 py-2 rounded-full text-sm font-bold border border-gray-200 shadow-lg flex items-center gap-2 transition-all active:scale-95 cursor-pointer ${isPlayingAudio ? 'ring-2 ring-[#1cb0f6] bg-blue-50 text-[#1cb0f6]' : ''}`}
+                    title="Play or pause this person's recorded voice"
+                  >
+                    <span className={`material-symbols-outlined text-lg ${isPlayingAudio ? 'text-[#1cb0f6] animate-pulse' : 'text-[#1cb0f6]'}`}>{isPlayingAudio ? 'pause' : 'volume_up'}</span>
+                    <span>{isPlayingAudio ? t.listening : t.listenVoice}</span>
+                  </button>
+                ) : (
+                  <span className="absolute bottom-3 right-3 bg-white/95 text-[#6b7280] px-3 py-2 rounded-full text-xs font-bold border border-gray-200 shadow-lg">No voice message yet</span>
+                )}
               </div>
 
               {/* Relationship Location & Clue Toggle */}

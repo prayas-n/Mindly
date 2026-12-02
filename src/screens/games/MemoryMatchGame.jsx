@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { useMindly } from '../../context/MindlyContext';
 import { LevelCompleteModal } from '../../components/LevelCompleteModal';
 import { LEVELS } from '../../data/levels';
@@ -13,6 +13,8 @@ export const MemoryMatchGame = ({ levelId }) => {
   const [matchedIds, setMatchedIds] = useState([]);
   const [isLocked, setIsLocked] = useState(false);
   const [showModal, setShowModal] = useState(false);
+  const [moves, setMoves] = useState(0);
+  const startTimeRef = useRef(Date.now());
 
   // Initialize and shuffle cards on mount or level change
   useEffect(() => {
@@ -47,6 +49,8 @@ export const MemoryMatchGame = ({ levelId }) => {
     setMatchedIds([]);
     setIsLocked(false);
     setShowModal(false);
+    setMoves(0);
+    startTimeRef.current = Date.now();
   }, [levelId]);
 
   const handleReady = () => {
@@ -64,6 +68,8 @@ export const MemoryMatchGame = ({ levelId }) => {
 
     if (newFlipped.length === 2) {
       setIsLocked(true);
+      const nextMoves = moves + 1;
+      setMoves(nextMoves);
       const [firstIdx, secondIdx] = newFlipped;
       const firstCard = cards[firstIdx];
       const secondCard = cards[secondIdx];
@@ -78,8 +84,16 @@ export const MemoryMatchGame = ({ levelId }) => {
         // Check if all pairs matched
         const totalPairs = (currentLevel.config.pairs || []).length;
         if (newMatched.length === totalPairs) {
+          const accuracy = Math.min(100, Math.round((totalPairs / Math.max(nextMoves, 1)) * 100));
+          const completionTimeSeconds = Math.max(1, Math.round((Date.now() - startTimeRef.current) / 1000));
           setTimeout(() => {
-            completeCurrentLevel();
+            completeCurrentLevel({
+              levelId,
+              gameType: 'memory-match',
+              score: accuracy,
+              accuracy,
+              completionTimeSeconds
+            });
             setShowModal(true);
           }, 600);
         }

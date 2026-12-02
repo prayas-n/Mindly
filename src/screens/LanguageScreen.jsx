@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { useMindly } from '../context/MindlyContext';
 import { REGIONAL_LANGUAGES } from '../data/levels';
 import { speechService } from '../utils/speechService';
+import { getSpeechLang } from '../utils/translations';
 
 export const LanguageScreen = () => {
   const { selectedLanguage, selectLanguage, setScreen } = useMindly();
@@ -20,6 +21,7 @@ export const LanguageScreen = () => {
     }
     setPlayingId(lang.id);
     speechService.speak(lang.greeting || lang.native, {
+      lang: getSpeechLang(lang.label),
       rate: 0.9,
       pitch: 1.08,
       onEnd: () => setPlayingId(null),

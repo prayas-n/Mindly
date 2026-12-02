@@ -61,7 +61,7 @@ export const LevelCompleteModal = ({ isOpen, level, onContinue, onReplay }) => {
             <span className="material-symbols-outlined text-2xl" style={{ fontVariationSettings: '"FILL" 1' }}>
               local_fire_department
             </span>
-            <span>{streak || 14} Days</span>
+            <span>{streak} Days</span>
           </div>
         </div>
 

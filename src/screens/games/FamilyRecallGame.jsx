@@ -19,6 +19,19 @@ const RecallState = ({ setScreen, icon, title, message }) => (
   </div>
 );
 
+// Stable per-question shuffle: the answer order changes between questions/levels,
+// but does not reshuffle while a senior is considering an answer.
+const shuffleOptions = (people, seedText) => {
+  let seed = [...seedText].reduce((value, character) => ((value * 31) + character.charCodeAt(0)) >>> 0, 0);
+  const shuffled = [...people];
+  for (let index = shuffled.length - 1; index > 0; index -= 1) {
+    seed = ((seed * 1664525) + 1013904223) >>> 0;
+    const swapIndex = seed % (index + 1);
+    [shuffled[index], shuffled[swapIndex]] = [shuffled[swapIndex], shuffled[index]];
+  }
+  return shuffled;
+};
+
 export const FamilyRecallGame = ({ levelId }) => {
   const { setScreen, completeCurrentLevel, startLevel, streak, selectedLanguage, memories, memoriesLoading, memoriesError } = useMindly();
   const currentLevel = LEVELS.find(l => l.id === levelId) || LEVELS[0];
@@ -39,7 +52,13 @@ export const FamilyRecallGame = ({ levelId }) => {
     const offset = (Math.max(levelId, 1) - 1) % selectedRecallCards.length;
     const roundCards = [...selectedRecallCards.slice(offset), ...selectedRecallCards.slice(0, offset)];
     return roundCards.map(card => {
-      const options = [card, ...roundCards.filter(person => person.id !== card.id)].map((person, optionIndex) => ({
+      // One correct person plus no more than three real family members. This
+      // naturally produces 2 or 3 choices when fewer cards exist.
+      const optionPeople = shuffleOptions(
+        [card, ...roundCards.filter(person => person.id !== card.id).slice(0, 3)],
+        `${levelId}-${card.id}`
+      );
+      const options = optionPeople.map((person, optionIndex) => ({
         id: `recall-${card.id}-${person.id}`,
         letter: String.fromCharCode(65 + optionIndex),
         relation: person.relationship,
@@ -212,6 +231,10 @@ export const FamilyRecallGame = ({ levelId }) => {
     return <RecallState setScreen={setScreen} icon="photo_library" title="No family recall cards yet" message="Ask a linked family member to add a family photo and voice message. Only real family cards will appear here." />;
   }
 
+  if (selectedRecallCards.length === 1) {
+    return <RecallState setScreen={setScreen} icon="groups" title="Add one more family member" message="Family Recall needs at least two uploaded family members before it can offer a choice. Ask a linked family member to add another recall card." />;
+  }
+
   return (
     <div className="bg-[#f9f9f6] text-[#2b2b2b] font-body-md antialiased min-h-screen flex flex-col justify-between select-none">
       
@@ -339,7 +362,7 @@ export const FamilyRecallGame = ({ levelId }) => {
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 sm:gap-4 w-full mb-6">
               {currentQ.options.map((opt) => {
                 const isSelected = selectedOptionId === opt.id;
-                const isCorrect = answeredState === 'correct' && opt.id === currentQ.correctOptionId;
+                const isCorrect = answeredState !== null && opt.id === currentQ.correctOptionId;
                 const isWrongSelection = answeredState === 'incorrect' && isSelected;
 
                 return (
@@ -368,7 +391,7 @@ export const FamilyRecallGame = ({ levelId }) => {
                       >
                         {opt.letter}
                       </span>
-                      {isSelected && (
+                      {(isSelected || isCorrect) && (
                         <span
                           className={`material-symbols-outlined text-xl ${
                             isCorrect
